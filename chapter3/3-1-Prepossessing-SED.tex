@@ -1,6 +1,26 @@
 \section{SEDとその前処理}\label{chap3:SED}
-本研究では、SDSSから得られた約32万個の銀河スペクトルのデータセットを使用した。これらのスペクトルは、GALEX SDSS WISE Legacy Catalog \citep[GSWLC;][]{salim_galex-sdss-wise_2016}とのクロスマッチングを通じて選ばれ、赤方偏移範囲は$z<0.1$に範囲の銀河を使用した。この範囲は、銀河をそれぞれの静止系で直接比較するため、SEDのリサンプリング際に同様の処理を行いやすくするためである。赤方偏移の範囲が大きいと直接比較するために波長範囲を狭めなけねらばならい。本研究ではSEDの情報量を失わないために、近紫外の情報、4000\AA ブレークなどの情報をH$\alpha$ などの波長域をカバーするように選択した。サンプル数の確保は本研究で用いた多層畳み込み層を持ち、約490万以上のパラメータを持つDNNのトレーニングのために必要である（付録\ref{appendix:Model_Architecture}参照）。モデルの訓練の前に、スペクトルをそれぞれの静止系に戻し、3400\AA〜8400\AA の範囲で4000のデータ点をリサンプルした。この前処理は、先行研究 \citep[e.g.,][]{portillo_dimensionality_2020, pat_reconstructing_2022}で採用されたアプローチど同様の手法である。赤方偏移の効果を取り除くこの過程は、異なる銀河間の直接比較を可能にし、スペクトルの物理的解釈を正確に行うために必要である。またVAE
-が固有の特徴を学習し、よりロバストな潜在表現学習のために不可欠な過程である。この処理手順にはPythonモジュールである\texttt{spectres}を使用した。大気の吸収などのデータ点を補完するために、\citep{yip_distributions_2004}と同様の手法であるiterative principal component analysis (PCA)を用いて補完した。さらに、スペクトルを中央値を0.5になるように正規化した。この正規化は、大規模なデータセットに対して複数のVAEモデルをトレーニングを行うに際して、トレーニングの収束を改善するとともに、そしてスペクトル内の重要な特徴と構造を捉えやすくするためである。また、DNNを使用した、生成モデルは絶対値を求める手法ではなく、よりデータのパターンや特徴を捉えるための手法であるからである。図\ref{fig:Row_spectra}はSDSSによって観測されたスペクトルであり、図\ref{fig:Rest_spectra}は静止系に移したスペクトル、図\ref{fig:Clean_spectra}はiterativePCAによって処理した後に、中央値を0.5になるように正規化されたスペクトルである。
+
+本研究では、SDSSで得られた約32万本の銀河スペクトルを用いた。
+GALEX–SDSS–WISE Legacy Catalog \citep[GSWLC;][]{salim_galex-sdss-wise_2016}
+と照合し、赤方偏移が$z<0.1$の銀河を選んだ。
+広い赤方偏移範囲を含めると、静止系で銀河間を比較できる共通の波長範囲が狭くなる。
+そこで、近紫外域、4000\,\AA{}ブレーク、H$\alpha$輝線を含む波長範囲を確保できるように、
+対象の赤方偏移を制限した。
+また、多層の畳み込み層を持つDNNの訓練に必要なサンプル数を確保した
+（付録\ref{appendix:Model_Architecture}参照）。
+
+訓練前に各スペクトルを銀河の静止系に変換し、
+3400--8400\,\AA{}の範囲で4,000点に再サンプリングした。
+この手順は先行研究\citep[e.g.,][]{portillo_dimensionality_2020, pat_reconstructing_2022}
+に倣ったもので、Pythonの\texttt{spectres}を用いた。
+次に、大気吸収などの影響を受けたデータ点を、
+\citet{yip_distributions_2004}と同様の反復主成分分析（PCA）で補完した。
+最後に、各スペクトルのフラックスの中央値が0.5になるように正規化した。
+この正規化により入力のスケールを揃え、モデルがスペクトルの形状を学習しやすくした。
+
+図\ref{fig:Row_spectra}は観測スペクトル、図\ref{fig:Rest_spectra}は静止系に変換したスペクトル、
+図\ref{fig:Clean_spectra}は補完・正規化後のスペクトルを示す。
+
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{chapter3/fig/Row_spectra.pdf}
@@ -15,7 +35,7 @@
     \centering
     \includegraphics[width=\textwidth]{chapter3/fig/Rest_3400_8400_spectra.pdf}
     \caption{
-        静止系で3400\AA 〜8400\AA でリサンプリングされたSED、オレンジの線はSEDに付随するエラーの値である。
+        静止系の3400--8400\,\AA{}で再サンプリングしたSED。橙色の線は測定誤差を示す。
     }
     \label{fig:Rest_spectra}
 \end{figure}
@@ -24,7 +44,7 @@
     \centering
     \includegraphics[width=\textwidth]{chapter3/fig/Clean_Rest_3400_8400_spectra.pdf}
     \caption{
-        iterativePCAを用いて処理されたSED。オレンジの線はSEDに付随するエラーの値である。
+        反復PCAで補完し、正規化したSED。橙色の線は測定誤差を示す。
     }
     \label{fig:Clean_spectra}
 \end{figure}

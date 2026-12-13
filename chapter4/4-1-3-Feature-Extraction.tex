@@ -1,6 +1,6 @@
 \clearpage
 \subsection{SEDの潜在学習}\label{chap4:SED_feature}
-図\ref{fig:physical property in latent space}はVAEの潜在空間（潜在変数の詳細な定義については\ref{chap5:sec:Q1}を参照）に星質量、星形成率（SFR）、比星形成率（sSFR）及び金属量の分布を示したものである。これらの物理量は\cite{salim_galex-sdss-wise_2016}によって導出されたものである。図\ref{fig:physical property in latent space}からみて明らかなようにVAEの潜在空間は銀河の重要な物理量と強い相関を示している。図から明らかなように、D$_{1}$は星質量と金属量に対して連続的な変化を示し、星形成率と比星形成率ははD$_{2}$方向に沿って変化していることがわかる。\ref{fig:Mophplogy in latent space}は\cite{dominguez_sanchez_improving_2018}から導出された銀河の形態学的特性を潜在空間での分布の図である。早期型銀河はTType>0 に相当し、渦巻き銀河(SaからSm)はTType<0、T-type=0はS0銀河に相当する。潜在空間が銀河の星質量と相関があることからTTypeが連続的な変化を示す。それだけでな興味深いことに、この潜在空間はエッジオンや葉巻銀河などとも強い相関がある。このようにVAEの潜在空間は銀河のSEDを再構築するだけでなく、銀河の物理量と形態という情報を提供するとても情報量のある潜在表現であることがわかる。
+図\ref{fig:physical property in latent space}はVAEの潜在空間（潜在変数の詳細な定義については\ref{chap5:sec:Q1}を参照）に星質量、星形成率（SFR）、比星形成率（sSFR）及び金属量の分布を示したものである。これらの物理量は\cite{salim_galex-sdss-wise_2016}によって導出されたものである。図\ref{fig:physical property in latent space}からみて明らかなようにVAEの潜在空間は銀河の重要な物理量と強い相関を示している。図から明らかなように、D$_{1}$は星質量と金属量に対して連続的な変化を示し、星形成率と比星形成率はD$_{2}$方向に沿って変化していることがわかる。\ref{fig:Mophplogy in latent space}は\cite{dominguez_sanchez_improving_2018}から導出された銀河の形態学的特性を潜在空間での分布の図である。早期型銀河はTType>0 に相当し、渦巻き銀河(SaからSm)はTType<0、T-type=0はS0銀河に相当する。潜在空間が銀河の星質量と相関があることからTTypeが連続的な変化を示す。それだけでな興味深いことに、この潜在空間はエッジオンや葉巻銀河などとも強い相関がある。このようにVAEの潜在空間は銀河のSEDを再構築するだけでなく、銀河の物理量と形態という情報を提供するとても情報量のある潜在表現であることがわかる。
 \begin{figure}[ht]
     \centering
     \includegraphics[width=\textwidth]{chapter4/fig/feature_extraction_VAE_1_2.pdf}

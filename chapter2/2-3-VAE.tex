@@ -48,7 +48,7 @@ D_{KL}(q||p) = \int q(z)\log \bigg( \frac{q(z)}{p(z)} \bigg)dz
     \mathcal{L}(\phi,\theta;\bm{x}) = \mathbb{E}_{q_{\phi}(\bm{z}|\bm{x})}[\log{p_{\theta}(\bm{x}|\bm{z})}] - D_{KL}[q_{\phi}(\bm{z}| \bm{x}) \| p(\bm{z})]
     \end{split}
 \end{equation}
-第二項は解析的に計算することができる。しかし、第一項は計算するこができないので推論分布からサンプリングを行い、サンプル近似を行う。
+第二項は解析的に計算することができる。しかし、第一項は計算できないので推論分布からサンプリングを行い、サンプル近似を行う。
 \begin{equation}
     \begin{split}
     \mathbb{E}_{q_{\phi}(\bm{z}|\bm{x})}[\log{p_{\theta}(\bm{x}|\bm{z})}] \cong \frac{1}{L} \sum_{l=1}^{L} 

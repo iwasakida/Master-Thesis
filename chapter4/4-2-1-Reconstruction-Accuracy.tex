@@ -10,7 +10,7 @@
     }
     \label{fig:loss_image}
 \end{figure}
-図\ref{fig:recon_image}はImage VAEによって実際に再構成された銀河画像である。変数2と3ののImage VAEの再構成画像は全体の色の傾向は再現できているが、銀河の傾きなどの形は再現できていないことがわかる。また変数4から銀河画像の変化はあまりせず、MSEの変化もあまり大きくない。また変数が4以上から中心の明るい箇所と外側の薄い部分のコントラストが再現できていることがわかる。また、図\ref{fig:recon_image}の一番したの銀河は左上に他の物体が紛れ込んでしまっているが、Image VAEはそれを学習することなく、中心の興味ある銀河のみ再現できていることがわかる。従来、銀河の形態を特徴づけるためにしばしば、de Vaucouleurs Profile\citep[][]{de_vaucouleurs_recherches_1948}やSérsic Profile\citep[][]{sersic_influence_1963}などの定式化された表面輝度プロファイルは早期型銀河に対して用いられてきた\citep[e.g.,][]{noordermeer_rotation_2008}。  そのような従来のモデルと比べると我々の使用したImage VAEは2変数で銀河バルジと外の円盤をデータドリブンで再構築することができ、また形のみならず、ある程度カラーまでの再現できていることがわかる。また、Image VAEは自動的に中心の銀河と他の物体を認識し、余分な物体を含まない再構成画像を生成できることがわかる。
+図\ref{fig:recon_image}はImage VAEによって実際に再構成された銀河画像である。潜在変数が2つまたは3つの画像VAEの再構成画像は全体の色の傾向は再現できているが、銀河の傾きなどの形は再現できていないことがわかる。潜在変数が4つ以上では、再構成画像とMSEの変化が小さい。潜在変数が4つ以上の場合、中心の明るい箇所と外側の薄い部分のコントラストが再現できていることがわかる。また、図\ref{fig:recon_image}の最下段の銀河は左上に他の物体が紛れ込んでしまっているが、Image VAEはそれを学習することなく、中央の対象銀河のみ再現できていることがわかる。従来、銀河の形態を特徴づけるためにしばしば、de Vaucouleurs Profile\citep[][]{de_vaucouleurs_recherches_1948}やSérsic Profile\citep[][]{sersic_influence_1963}などの定式化された表面輝度プロファイルは早期型銀河に対して用いられてきた\citep[e.g.,][]{noordermeer_rotation_2008}。  そのような従来のモデルと比べると我々の使用したImage VAEは2変数で銀河バルジと外の円盤をデータドリブンで再構築することができ、また形のみならず、色もある程度再現できていることがわかる。また、Image VAEは自動的に中心の銀河と他の物体を認識し、余分な物体を含まない再構成画像を生成できることがわかる。
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{chapter4/fig/Recon_image_plate335_mjd52000_fiber262.png} 
