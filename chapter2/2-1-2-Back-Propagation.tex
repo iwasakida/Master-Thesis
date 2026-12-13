@@ -1,0 +1,102 @@
+\subsection{逆伝播} \label{chap2:sec:BackPropagation}
+前述の通り、ニューラルネットワーク（NN）の主要な目的は、損失関数\(\mathcal{L}\)を最小化するために重みパラメータ\(w_{ij}^{(l)}\)を最適化することである。この最適化プロセスは、$\mathcal{L}$の値を減少させることを目的として、これらの重みを反復的に調整することを含む。数学的には、この重みの更新は以下のように表現される：
+\begin{equation}
+    w_{ij}^{(l)} \leftarrow w_{ij}^{(l)} - \eta \frac{\partial \mathcal{L}}{\partial w_{ij}^{(l)}}
+\end{equation}
+ここで、\(\eta\)は学習過程における重要なハイパーパラメータである学習率を表す。
+しかし、NNの複雑さ、多数のパラメータの存在、および\(\frac{\partial \mathcal{L}}{\partial w_{ij}^{(l)}}\)の計算に大きな影響を与える非線形活性化関数の存在により、これらの勾配を正確に計算することは非現実的である。
+この問題を解決するために、Back Propagation(逆伝播)と言われる方法が用いられる。この方法の詳細に入る前に、基本的な性質である微分の連鎖律を紹介する。
+$y=f(u)$および$u=g(x)$が与えられた場合、$f(g(x))$に対する$x$の導関数は次のように表される
+\begin{equation} 
+    \frac{dy}{dx} = \frac{dy}{du} \frac{du}{dx} 
+\end{equation} 
+より一般的には、$f$が$u_{1}, u_{2}, u_{3}, ..., u_{k}$の関数であり、$u_{1}, u_{2}, u_{3}, ..., u_{k}$が$x$の関数である場合、$f$の$x$に対する偏微分は次のように計算される
+\begin{equation} 
+    \frac{\partial f}{\partial x} = \sum_{k} \frac{\partial f}{\partial u_{k}} \frac{\partial u_k}{\partial x} 
+\end{equation}  
+損失関数\(\mathcal{L}\)の重み\(w_{ij}^{(L)}\)に対する導関数を計算に関して、L層に対応するこの導関数は以下のように表される：
+\begin{equation}
+    \frac{\partial \mathcal{L}}{\partial w_{ij}^{(L)}} = \frac{\partial \mathcal{L}}{\partial z_{j}^{(L)}} \frac{\partial z_{j}^{(L)}}{\partial w_{ij}^{(L)}}
+\end{equation}
+特に、項\(\frac{\partial z_{j}^{(L)}}{\partial w_{ij}^{(L)}}\)は容易に計算できる：
+\begin{equation}
+    \frac{\partial z_{j}^{(L)}}{\partial w_{ij}^{(L)}} = a_{i}^{(L-1)}
+\end{equation}
+ここで、簡単のために\(\delta_{j}^{L}\)と表される量を導入する。これは次のように定義される：
+\begin{equation}
+    \delta_{j}^{L}=  \frac{\partial \mathcal{L}}{\partial z_{j}^{(L)}}
+\end{equation}
+この定義に基づき、\(\frac{\partial \mathcal{L}}{\partial w_{ij}^{(L)}}\)の式は次のように書き換えることができる：
+\begin{equation}
+    \frac{\partial \mathcal{L}}{\partial w_{ij}^{(L)}} = \delta_{j}^{L} a_{i}^{(L-1)}
+\end{equation}
+さらに、微分の連鎖律は\(\delta_{j}^{L}\)の計算に以下のように定義される。
+\begin{equation}
+   \delta_{j}^{L} = \frac{\partial \mathcal{L}}{\partial z_{j}^{(L-1)}} = \frac{\partial \mathcal{L}}{\partial a_{j}^{(L)}} \frac{\partial a_{j}^{(L)} }{\partial z_{j}^{(L)}}
+\end{equation}
+$\frac{\partial a_{j}^{(L)}}{\partial z_{j}^{(L)}}$の計算は、活性化関数の選択に依存する。簡単のために、恒等関数$f(u) = u$を用いた場合、次が成り立つ：
+\begin{equation}
+    \frac{\partial a_{j}^{(L)}}{\partial z_{j}^{(L)}} = 1
+\end{equation}
+したがって、次のようになる：
+\begin{equation}
+    \delta_{j}^{L} = \frac{\partial \mathcal{L}}{\partial z_{j}^{(L)}} = \frac{\partial \mathcal{L}}{\partial a_{j}^{(L)}}
+\end{equation}
+損失関数$\mathcal{L}$として平均二乗誤差（MSE）が用いる場合：
+\begin{equation}
+    \mathcal{L} = \frac{1}{2} \sum_{j} ( y_{j} - a_{j}^{(L)})^{2}
+\end{equation}
+これにより、次のように書き換えることができる：
+\begin{equation}\label{eq:delta}
+   \delta_{j}^{L} = \frac{\partial \mathcal{L}}{\partial z_{j}^{(L)}} = \frac{\partial \mathcal{L}}{\partial a_{j}^{(L)}} = y_{j} - a_{j}^{(L)}
+\end{equation}
+これにより、次式が得られる：
+\begin{equation}
+    \frac{\partial \mathcal{L}}{\partial w_{ij}^{(L)}} = ( y_{j} - a_{j}^{(L)} )a_{j}^{(L)}
+\end{equation}
+同様の手順は中間層（\( l \ne L \)）にも適用することができる。ここでは、損失関数\(\mathcal{L}\)に対する重み\(w_{ij}^{(l)}\)の勾配を次のように計算する：
+\begin{equation}
+    \frac{\partial \mathcal{L}}{\partial w_{ij}^{(l)}} = \frac{\partial \mathcal{L}}{\partial z_{j}^{(l)}} \frac{\partial z_{j}^{(l)}}{\partial w_{ij}^{(l)}}
+\end{equation}
+ここで、項\(\frac{\partial z_{j}^{(l)}}{\partial w_{ij}^{(l)}}\)は簡単に計算できる：
+\begin{equation}
+    \frac{\partial z_{j}^{(l)}}{\partial w_{ij}^{(l)}} = a_{i}^{(l-1)}
+\end{equation}
+
+また、\(\delta_{j}^{l}\)を次のように定義する：
+
+\begin{equation}
+    \delta_{j}^{l} = \frac{\partial \mathcal{L}}{\partial z_{j}^{(l)}}
+\end{equation}
+
+これにより、\(\frac{\partial \mathcal{L}}{\partial w_{ij}^{(l)}}\)を次のように書き直すことができる：
+
+\begin{equation}
+    \frac{\partial \mathcal{L}}{\partial w_{ij}^{(l)}} = \delta_{j}^{l} a_{i}^{(l-1)}
+\end{equation}
+
+\(\delta_{j}^{l}\)を計算するために、このように微分の連鎖律を適用する：
+
+\begin{equation}
+    \delta_{j}^{l} = \frac{\partial \mathcal{L}}{\partial z_{j}^{(l)}} = \sum_{k} \frac{\partial \mathcal{L}}{\partial z_{k}^{(l+1)}} \frac{ \partial z_{k}^{(l+1)} }{\partial a_{k}^{(l+1)}}  \frac{ \partial a_{j}^{(l)} }{\partial z_{j}^{(l)}}
+\end{equation}
+
+特筆すべきは、\(z_{1}^{(l+1)}, z_{2}^{(l+1)}, z_{3}^{(l+1)}, \ldots, z_{k}^{(l+1)}\)は\(z_{k}^{(l)}\)の関数であり、\(a_{j}^{(l)} = f(z_{j}^{(l)})\)とした場合：
+
+\begin{equation}
+    \frac{ \partial a_{j}^{(l)} }{\partial z_{j}^{(l)} } = f^{\prime}(z_{j}^{(l)})
+\end{equation}
+
+加えて、
+
+\begin{equation}
+    \frac{ \partial z_{k}^{(l+1)} }{\partial a_{j}^{(l)} } = w_{ij}^{(l+1)}
+\end{equation}
+
+したがって、\(\delta_{j}^{l}\)は次のように書くことができる：
+
+\begin{equation}
+    \delta_{j}^{l} = \sum_{k} \delta_{j}^{l+1} w_{ij}^{(l+1)} f^{\prime}(z_{j}^{(l)})
+\end{equation}
+
+この計算により、\(\delta^{l}\)を\(\delta^{l+1}\)から推定することができ、このプロセスを繰り返すと最終的に出力層での\(\delta_{j}^{L}\)に至る。以前に導出された(\ref{eq:delta})から出力層は計算できているの結果として、中間層においても尤度関数を重み\(w^{l}_{ij}\)で微分した勾配情報である\(\frac{\partial \mathcal{L}}{\partial w_{ij}^{(l)}}\)を計算することができる。この手法は\cite{rumelhart_learning_1986}によって提案され、この\(\delta\)値の伝播を含む体系的なアプローチが、この方法が「Back Propagation(逆伝播)」と呼ばれる理由である。

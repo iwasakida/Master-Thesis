@@ -1,0 +1,16 @@
+\section{Autoencoder} \label{chap2:sec:AE}
+まずはじめに、基礎となるオートエンコーダ（AE）にから説明する。AEは、教師なし機械学習の手法の一種であり、ニューラルネットワークのフレームワークでは、\citealp{rumelhart_learning_1986}によって提案された。AEのarchitectureは図\ref{fig:AE}のように入力データを一度圧縮し、その圧縮されたデータから入力データを再構築するような構造をとっている。AEはその入力と低次元に圧縮されたデータから再構築されたデータが一致にするように学習される。
+入力と出力の差異を測定する損失関数は通常、平均二乗誤差（MSE）またはバイナリクロスエントロピー（BCE）が使わられる。BCEは次のように定義される。
+\begin{equation}
+    \mathcal{L}(\bm{x},\bm{\hat{x}}) = - \sum_{j=1}^{N}x_j\log(\hat{x}_j)+(1-x_j)\log(1-\hat{x}_j)
+\end{equation}
+ここで、$\bm{x}$は入力データを表し、$\bm{\hat{x}}$は出力データを意味し、$N$はデータ点の数を表す。
+AEは損失関数を最適化の結果、エンコーダーは入力データから有益な情報を抽出することが可能になる。
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=1\linewidth]{chapter2/fig/Slide3.png}
+    \caption{オートエンコーダの模式図。}
+    \label{fig:AE}
+\end{figure}
+\clearpage
+

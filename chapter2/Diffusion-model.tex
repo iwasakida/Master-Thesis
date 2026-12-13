@@ -1,0 +1,24 @@
+\section{Diffusion model} \label{chap2:sec:DFmodel}
+\subsection{U-Net}\label{chap2:sec:U-net}
+The architecture of the U-Net consists of a contracting path at the input and an
+expanding path at the output. The basic architecture of this network is introduced
+in Ronneburger’s paper, shown in Figure \ref{fig:U-net}
+
+The contracting path of the U-Net follows the traditional architecture of a CNN,
+consisting of repeating 3x3 convolutions and max pooling operations with stride 2
+for downsampling. These downsampling operations double the number of feature
+channels, and are then followed by upsampling the feature map and a 2x2 convolution
+for the expanding path. These operations halve the number of feature channels, and
+are then concatenated with the cropped feature map from the contracting path. This is then followed by additional convolution layer to finally map each feature vector to the desired number of classes.
+By using the contracting path, the U-Net is able to capture context of the image,
+while the symmetric expanding path enables precise localization. Localization is
+enabled by combining the high resolution features from the contracting path with the
+upsampled output. The upsampling portion of the model also has a large number
+of feature channels to allow the network to propagate context information to higher
+resolution layers
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{chapter2/fig/u-net-architecture.png}
+    \caption{Illustration of a Diffusion model.This image was sourced from \cite{ronneberger_u-net_2015}}
+    \label{fig:U-net}
+\end{figure}

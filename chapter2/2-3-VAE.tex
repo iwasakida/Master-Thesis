@@ -1,0 +1,89 @@
+\section{Variational Autoencoder} \label{chap2:sec:VAE}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{chapter2/fig/Slide4.png}
+\caption{
+VAEの模式図。
+}
+\label{fig:VAE}
+\end{figure}
+VAEは、そもそも事後分布を近似する方法として提案された手法である。VAEは、大規模なデータセット上での変分EM（一般に変分推論）をスケーラブルな方法で行うために提案されたフレームワークである。従来の方法では近似的に事後分布を表現する能力に限界があったが、\citealp{kingma_auto-encoding_2013}は近似事後分布のためのDNNを導入することでこの問題を解決した。VAEでは、まずニューラルネットワーのアーキテクチャ（図\ref{fig:VAE}）を決定し、その後、確率分布を近似するための最適なパラメータを見つける手順が行われる。VAEにおいて、推論モデル$q_{\phi}$は入力データ$\bm{x}$を潜在変数$\bm{z}$にエンコードし、生成モデル$p_{\theta}$は$\bm{z}$から$\bm{\hat{x}}$をデコード（再構築）する。推論モデル$q_{\phi}$と生成モデル$p_{\theta}$は、AEのエンコーダーとデコーダーと見なすことができる。VAEでは、推論はエンコードは等価であり、また、表現$\bm{z}\sim q(\bm{z}|\bm{x})$も学習されると見なすことができる。VAEとVEのArchitectureは似ているが、その適用方法と目的には大きく違う、VAEは入力データに対して、潜在変数$\bm{z}$の確率分布を学習する。VAEの特徴の一つは、潜在空間における連続性と解釈可能性である。生成モデル$p_{\theta}$は、潜在空間内の点を取り、それを具体的なデータサンプルに変換することで、新しいデータの生成や既存データの変種生成に有効である。また、VAEは入力データに対して、潜在変数$\bm{z}$の確率分布を学習するため、データの内在的な特徴や構造を捉えることができる手法である。VAEが最適化する対数尤度は、潜在変数$\bm{z}$内の任意の分布$q$を使用して次のように書くことができる:
+\begin{equation}
+\begin{aligned}
+\log{p_{\theta}(\bm{x})} &= \log{p_{\theta}(\bm{x})}\int q(\bm{z})d\bm{z} \\
+&= \int q(\bm{z}) \log{
+\frac{q(\bm{z}) p_{\theta}(\bm{z}|\bm{x}) p_{\theta}(\bm{x})}
+{ q(\bm{z}) p_{\theta}(\bm{z}|\bm{x}) } }d\bm{z} \\
+&= \int q(\bm{z}) \log{\frac{p_{\theta}(\bm{z}|\bm{x}) p_{\theta}(\bm{x})}{q(\bm{z})}}d\bm{z} + \int q(\bm{z}) \log{\frac{p_{\theta}(\bm{z}|\bm{x}) p_{\theta}(\bm{x})}{p_{\theta}(\bm{z}|\bm{x})} }d\bm{z} \\
+&= \mathcal{L}(q,\theta;\bm{x}) + D_{KL}[q(\bm{z} \| p_{\theta}(\bm{z}|\bm{x})]
+\end{aligned}
+\end{equation}
+$\mathcal{L}(q,\theta;\bm{x})$は以下のように定義されます：
+
+\begin{equation}
+\mathcal{L}(q,\theta;\bm{x}) = \int q(\bm{z}) \log{\frac{p_{\theta}(\bm{z}|\bm{x}) p_{\theta}(\bm{x})}{q(\bm{z})}}d\bm{z}
+\end{equation}
+
+ここで、$q(\bm{z})$は潜在変数$\bm{z}$の推論分布を表し、$p_{\theta}(\bm{x})$はデータ$\bm{x}$の生成分布です。この式は、データ$\bm{x}$を生成する確率と、潜在変数$\bm{z}$の推論分布の関係を表している。
+
+次に、$D_{KL}(q||p)$はカルバック・ライブラー（KL）ダイバージェンスと呼ばれ、以下のように定義される：
+\begin{equation}
+D_{KL}(q||p) = \int q(z)\log \bigg( \frac{q(z)}{p(z)} \bigg)dz
+\end{equation}
+この式は、二つの確率分布$q(z)$と$p(z)$の違いを測る尺度です。KLダイバージェンスは、常に正の値を取る。
+つまり、第二項は常に正である。なので
+\begin{equation}
+\log p_{\theta}(\bm{x}) \geq \mathcal{L}(q,\theta;\bm{x}) = \log{p_{\theta}(\bm{x})} - D_{KL}[q(\bm{z} \| p_{\theta}(\bm{z}|\bm{x})]
+\end{equation}
+この不等式は、$\mathcal{L}(q,\theta;\bm{x})$が常に周辺尤度以下であることを意味する。すなわち下限を形成していることを意味し、この下限は、evidence lower bound（ELBO）と呼ばれる。VAEでは、入力データ$\bm{x}$を用いて、潜在変数$\bm{z}$の推論を近似する。この推論分布は$q_{\phi}(\bm{z}|\bm{x})$と表され、$q(\bm{z})$はこの分布に近似される。ここで$\phi$を最大化することで、推論モデルを得ることができる。この過程は、償却変分推論（Amortized Variational Inference）と呼ばれる手法である。この手法により、VAEは効率的に学習し、新しいデータを生成する能力を獲得する。VAEフレームワークでは、パラメーター$\theta$と$\phi$は、それぞれ推論モデルまたはエンコーダー$g_\phi$と生成モデルまたはデコーダー$f_\theta$の重みに対応する。DNNを用いて近似を行うので、これらのパラメーターは学習可能である。第\ref{chap2:sec:BackPropagation}章で議論したように、複雑な分布を近似すために多数の変数を持つ推論モデル$q_{\phi}$と生成モデル$p_{\theta}$を導入したとしてもパラメーターを効率的に最適化することができる。その後、ELBOは$\theta$と$\phi$の関数になる。したがって、ELBOは$\theta$と$\phi$に対して最大化される。
+\begin{equation}
+\theta = \arg \max_{\theta}  \mathcal{L}(\phi,\theta;\bm{x})
+\end{equation}
+\begin{equation}
+\phi = \arg \max_{\phi} \mathcal{L}(\phi,\theta;\bm{x})
+\end{equation}
+したがって、VAEの学習では周辺尤度ではなくELBOを最大化する。VAEフレームワークでは、ELBOは以下のように分解される。
+\begin{equation}
+    \begin{split}
+    \mathcal{L}(\phi,\theta;\bm{x}) = \mathbb{E}_{q_{\phi}(\bm{z}|\bm{x})}[\log{p_{\theta}(\bm{x}|\bm{z})}] - D_{KL}[q_{\phi}(\bm{z}| \bm{x}) \| p(\bm{z})]
+    \end{split}
+\end{equation}
+第二項は解析的に計算することができる。しかし、第一項は計算するこができないので推論分布からサンプリングを行い、サンプル近似を行う。
+\begin{equation}
+    \begin{split}
+    \mathbb{E}_{q_{\phi}(\bm{z}|\bm{x})}[\log{p_{\theta}(\bm{x}|\bm{z})}] \cong \frac{1}{L} \sum_{l=1}^{L} 
+    \log{p_{\theta}(\bm{x}|\bm{z}^{(l)})} ,\bm{z}^{(l)} \sim q_{\phi}(\bm{z}|\bm{x})
+    \end{split}
+\end{equation}
+ここでLは各トレーニングステップでのサンプルサイズ（バッチサイズ）である。これは確率的過程を含むため、誤差逆伝播法で勾配の情報を伝えることができない。この問題を回避するために、Reparameterization trickと呼ばれる手法を用いる。
+\begin{equation}
+    \bm{z} = \bm{\mu} + \bm{\sigma}\odot \bm{\epsilon}, \bm{\epsilon}\sim \mathcal{N}(0,\bm{I})
+\end{equation}
+ここで、$\bm{\mu}$と$\bm{\sigma}$は、推論モデル$g_{\phi}$によって予測される潜在変数$\bm{z}$の平均値と標準偏差を意味する。
+\begin{equation}
+    \bm{\mu} = g_\phi^{\bm{\mu}}(\bm{x})
+\end{equation}
+\begin{equation}
+    \bm{\sigma} = g_\phi^{\bm{\sigma}}(\bm{x})
+\end{equation}
+なので目的関数は以下のように書き換えられる：  
+\begin{equation}\label{eq:ELBO}
+    \mathcal{L}(\theta,\phi;\bm{x}) = \frac{1}{L} \sum_{l=1}^{L} \log{p_{\theta}(\bm{x}|\bm{z}^{(l)})}
+    - D_{KL}[q_{\phi}(\bm{z} \| \bm{x}) \| p(\bm{z})]
+\end{equation}
+右辺の第一項は再構成誤差であり、生成モデルが潜在変数から入力データをどの程度うまく再構成できるかを測定するものである。この項にはMSEを使用した。第二項はカルバック・ライブラー情報量\citep[][]{kullback_information_1951}と呼ばれる量である。これは、入力$q(\bm{z}|\bm{x})$の潜在分布と事前分布$p(\bm{z})$との違いを測定するものである。カルバック・ライブラー情報量は、近似事後分布が事前分布に近づくように促す正則化項として使用されている。事前分布$p(\bm{z})$にはガウス分布を採用し、$p(\bm{z})\sim N(0,1)$とした。その場合、カルバック・ライブラー情報量は次のように書くことができる：
+\begin{equation}
+    D_{KL} = -\frac{1}{2}\sum_{l=1}^{L}(1+\log\sigma_l^2-\sigma^2_l - \mu^2_l)
+\end{equation}
+正規分布からランダムにサンプルされるので、各次元は独立しいる、$p(\bm{z})=\Pi_j p(z_j)$である。したがって、この正則化は潜在変数の各要素が独立であることを制約し、これによって私たちはdisentangleな表現を得ることができるのである。VAEは再構成だけでなく、表現$z\sim q_{\phi}(\bm{z}|\bm{x})$も学習している。DNNモデルでは、表現学習は推論と同等である。このため、VAEは表現学習に適した方法であり、私たちがこの手法を使用する最も大きな理由である。最終的に、VAEの損失関数は以下のように書ける：
+\begin{equation}
+    \mathcal{L}(\theta,\phi;\bm{x}) =  \frac{1}{L}||\bm{x} - \bm{\hat{x}}||^2
+    + \frac{1}{2}\sum_{l=1}^{L}( 1+\log\sigma_l^2-\sigma^2_l - \mu^2_l)
+\end{equation}
+ここで$\bm{\hat{x}}$は潜在変数$\bm{z}^{(l)}$から再構成された出力である。
+\begin{equation}
+    \bm{\hat{x}} = f_\theta(\bm{z})
+\end{equation}
+ELBOの下限$\mathcal{L}(\phi,\theta;\bm{x})$をパラメータ$\theta$と$\phi$に関して最大化することにより、VAEは学習した潜在変数分布$q_{\phi}(\bm{z}|\bm{x})$からサンプリングすることで新しいデータサンプルを生成する方法を学習する。重要な点は、VAEが実際にはELBOの負の値を最小化することである。ELBOを最大化することは、その負の値を最小化することと同等だからである。負のELBOを最小化することにより、VAEはエンコーダーがデータセットに関する重要な情報を捉える潜在表現を促し、同時に生成プロセスが入力サンプルを効果的に再構築できるようにする。本研究ではこの最適化プロセスのために、the Adaptive Moment Estimation optimization algorithm \citep[][]{kingma_adam_2017}を使用した。
+
+オートエンコーダは、入力データを圧縮し、その圧縮されたデータから元のデータを再構築するarchitectureをとっている。AEを適切に訓練することができ、モデルの容量がデータの複雑さに対して十分であれば、高い忠実度で入力を再構築することができる。一方、VAEは、データを圧縮し再構築するだけでなく、データの確率分布をモデル化することも学習する生成モデルの一種である。このエンコードのプロセスに確率的な要素を導入し、エンコードされた表現がガウス分布である事前分布に近似するよう制約している。これは、VAEの再構築が従来のAEに比べて精度が低くなる可能性があるが\cite[][]{higgins_beta-vae_2016}、学習した分布からサンプリングすることで、入力データに類似した新しいサンプルを生成することが可能になる。したがって、入力データの最も正確で詳細な再構築を目指す場合は、従来のオートエンコーダがより適している場合も存在するが、しかし、より一般化された表現を学習し、入力データの多様性を理解し、新しいデータを生成を目指す場合は、VAEが適しているのである。

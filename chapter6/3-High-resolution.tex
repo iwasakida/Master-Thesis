@@ -1,0 +1,21 @@
+\section{平滑化されたデータからの再構成}
+前章では、生成モデルが欠損値やノイズを含むデータを基に、元の入力データの再構成能力について検証した。本章では、スムージングされたデータに対するVAEの能力を議論する。近年、James Webb Space Telescope（JWST）\citep[e.g.,][]{hassani_phangsjwst_2023}やHyper Suprime-Cam Subaru Strategic Program（HSC-SSP）\citep[]{aihara_hyper_2018}などの天文観測プロジェクトが、高解像度の画像を提供されている。しかし、これらのサーベイは異なるノイズレベルと解像度を持ち、観測領域にも制限が存在する。さらに、機械学習モデルや生成モデルは、これらデータの特性の違いに非常に敏感であり、他の観測データへの直接的な応用が難しいという課題が存在する。ここで、スムージングされたデータの再構成、すなわち、画像の超解像技術が重要な役割を果たす。画像においては高画像の画像を多数の銀河において得る以外に、異なるデータ間の機械学習モデルの直接の応用を可能する。さらに、SEDにおいては、この技術が連続線から輝線や全SEDの抽出を可能にし、限られた高解像度データから、より多くの高品質なSEDを生成する手段となり得る。
+
+本研究では、シグマ値が2から40までの範囲でガウスフィルターを使用してスムージングされたデータを用い、VAEの能力を詳細に検証した。この実験では、通常のVAEモデルと、トレーニングバッチの半分がシグマ値2から40の範囲でランダムにスムージングされたデータを用いたHigh-Resolution VAEモデルの精度を比較した。図\ref{fig:loss vs sigma}は、異なるスムージングレベルにおけるこれらモデルの再構成誤差を示している。この結果から、通常のVAEはスムージングの影響を大きく受けることがわかる。特に、シグマ値が5以上の場合、その精度は顕著に低下する。一方で、High-Resolution VAEはスムージングの影響をほとんど受けず、シグマ値が40の大きくスムージングされたデータに対しても、スムージングされていないデータに対する通常のVAEの精度と同等の精度をします。これは、High-Resolution VAEが高い超解像能力を持つ他に、銀河SEDが局所的な情報だけでなく、全体的な連続線の傾きなど、全SEDの再構築に必要な情報を含んでいることを示唆している。図\ref{fig:reconstruction high resolution spectra}は、スムージングされたデータからVAEとHigh-Resolution VAEを用いて再構成したSEDの例を示している。この図からは、早期型銀河など輝線が少ない銀河のSEDも、スムージングされたデータから効果的に再構成できることが観察される。しかし、シグマ値が5以上の場合、通常のVAEでは輝線の再構成が困難であることが明らかである。これに対してHigh-Resolution VAEは、大きくスムージング処理を施されたデータに対しても、輝線を含むSEDの詳細に再構築することがわかる。
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{chapter6/fig/loss vs sigma high resolution.pdf}
+    \caption{
+        スムージングレベル（\sigma）の関数としての平均二乗誤差（MSE）。横軸は入力のSEDのスムージングレベルの割合示す。\sigma =0は通常のSEDに対応し、$\sigma$が大きくなるに従ってスムージング割合が高くなる。$\sigma$=0においてのVAEのMSEが1になるように規格化されている。
+    }
+    \label{fig:loss vs sigma}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.1\textwidth]{chapter6/fig/reconstruction vs sigma high resolution 2373-53768-335.pdf}
+    \includegraphics[width=1.1\textwidth]{chapter6/fig/reconstruction vs sigma high resolution 459-51924-217.pdf}
+    \caption{
+        異なるノイズレベルから再構成された銀河スペクトル(Plate:1451-Mjd:53117-Fiber:239（一番目の図）とPlate:409-Mjd:51871-Fiber:51,二番目の図)。SEDは左から右に行くに従ってSNRが低くなる。それぞれの図の上が通常のVAEで下の図がDVAEによる再構成SEDである。}
+    \label{fig:reconstruction high resolution spectra}
+\end{figure}

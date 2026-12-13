@@ -1,0 +1,23 @@
+\clearpage
+\section{VAEの銀河画像への適用}
+\subsection{銀河画像の再構築精度}
+図\ref{fig:loss_image}は銀河画像によって訓練されたImage VAEのテストセットに対する再構成誤差、カルバック・ライブラー情報量（KL loss）とBICの図である。図\ref{fig:loss_image}から変数が4の時に、再構成誤差の変化は緩やかになり、変数が6の時にカルバック・ライブラー情報量は最小値を取り、そこらから変数を増やしても、KL lossは減少せず、増加することがわかる。一般にKL lossの増加は「過剰なパラメータ化」を意味する。過剰パラメータ化は、データを効果的に表現するために必要以上の容量がモデルにある場合に発生する。 このような場合、モデルは適切に一般化されず、トレーニング データに過剰適合する可能性があり、KL lossの増加と再構成精度の低下につながるとされる。このことから、変数を6以上に増やすことはテストセットに対するモデルの性能にあまり貢献せず、背景の天体などへの過剰適合につながることを示唆している。
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{chapter4/fig/Loss_Image.png}
+    \caption{
+        パラメータの数の関数としてのImage VAEの精度。横軸はImage VAEの変数である。右からImage VAEの再構成誤差、カルバック・ライブラー情報量（KL Loss）、BICの図である。
+    }
+    \label{fig:loss_image}
+\end{figure}
+図\ref{fig:recon_image}はImage VAEによって実際に再構成された銀河画像である。変数2と3ののImage VAEの再構成画像は全体の色の傾向は再現できているが、銀河の傾きなどの形は再現できていないことがわかる。また変数4から銀河画像の変化はあまりせず、MSEの変化もあまり大きくない。また変数が4以上から中心の明るい箇所と外側の薄い部分のコントラストが再現できていることがわかる。また、図\ref{fig:recon_image}の一番したの銀河は左上に他の物体が紛れ込んでしまっているが、Image VAEはそれを学習することなく、中心の興味ある銀河のみ再現できていることがわかる。従来、銀河の形態を特徴づけるためにしばしば、de Vaucouleurs Profile\citep[][]{de_vaucouleurs_recherches_1948}やSérsic Profile\citep[][]{sersic_influence_1963}などの定式化された表面輝度プロファイルは早期型銀河に対して用いられてきた\citep[e.g.,][]{noordermeer_rotation_2008}。  そのような従来のモデルと比べると我々の使用したImage VAEは2変数で銀河バルジと外の円盤をデータドリブンで再構築することができ、また形のみならず、ある程度カラーまでの再現できていることがわかる。また、Image VAEは自動的に中心の銀河と他の物体を認識し、余分な物体を含まない再構成画像を生成できることがわかる。
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{chapter4/fig/Recon_image_plate335_mjd52000_fiber262.png} 
+    \includegraphics[width=\textwidth]{chapter4/fig/Recon_image_plate1399_mjd53172_fiber27.png}
+    \includegraphics[width=\textwidth]{chapter4/fig/Recon_image_plate1417_mjd53141_fiber509.png}
+    \caption{
+    Image VAEによる再構成銀河画像。1番左の図はSDSSによって観測され第\ref{chap3:Image}章に記述された手順にそって処理された銀河画像である。その右の5つの図はImage VAEによって再構成された銀河画像である。図の上の数字はImage VAEの潜在変数の数に対応する。
+    }
+    \label{fig:recon_image}
+\end{figure}

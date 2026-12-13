@@ -1,0 +1,35 @@
+\section{銀河画像とその前処理}\label{chap3:Image}
+図\ref{fig:Row_images}は実際に観測された銀河の画像データである。前述の第\ref{chap3:SED}章では機械学習モデルを訓練するために赤方偏移効果の除去、不完全なデータ点の補間が必要であった。それは画像データに同様であり、実際の観測データは図\ref{fig:Row_images}のように，中心に位置しているがその大きさはさまざまであり、さまざまな角度で観測されていることがわかる。
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{chapter3/fig/Row_images.png}
+    \caption{
+        SDSSによって観測された画像データ。
+    }
+    \label{fig:Row_images}
+\end{figure}
+実際に機械学習モデルを訓練するにあたり、本研究では以下の2種類の銀河画像のデータセットを使用した。
+\begin{enumerate}
+    \item 銀河の大きさが均一になるようにクリップされた画像データ。
+    \item 銀河の大きさが均一になるようにクリップされ、長軸の位置が一定になるように回転され、さらにそこから背景の物体が削除された画像データ。
+\end{enumerate}
+本研究では銀河画像データを処理するに従ってSource Extractorを使用した。Source Extractorは、天文学の画像データから天体（星や銀河など）を自動的に検出し、分析するソフトウェアである。このツールは、画像の中で天体を識別し、それらの位置、大きさ、輝度などの特性を抽出することができ、観測データに含まれる多数の天体を効率的に処理し、するために広く使用されているツールである\citep[][]{bertin_sextractor_1996}。図\ref{fig:ClipSepR3}の左の画像はSDSSに観測された銀河画像データであり、２個目の画像は実際にSource Extractorを使用した結果である。見てわかる通り、中心の銀河を含めほぼ全ての物体が漏れなく検出できていることがわかる。そして1番左の画像はSource Extractorで検出された半径に基づきクリップされ最終的に得られた銀河の画像データである。
+\begin{figure*} [ht]
+    \centering
+    \includegraphics[width=\textwidth]{chapter3/fig/ClipSepR3_image_PlATE1358-MJD52994-FIBER466.png}
+    \includegraphics[width=\textwidth]{chapter3/fig/ClipSepR3_image_PlATE1655-MJD53523-FIBER89.png}
+    \caption{
+    銀河の大きさが均一になるようにクリップされた画像データ。1番左の画像はSDSSによって観測された実際の画像データである。そして2個目の銀河はSource Extractorによって検出された物体である。青色は興味のある銀河であることを表し、黄色の線はそれ以外の物体であることを意味している。また、1番右の画像はSource Extractorに基づき検出された中心銀河の半径に基づきクリップされた銀河画像である。
+    }
+    \label{fig:ClipSepR3}
+\end{figure*}
+2番目の銀河のデータセットに関しても手法は基本的に同じである。図\ref{fig:Rotation-ClipSepR3-SubtractedR2_image}にあるのように、まず、\ref{fig:ClipSepR3}の処理と同じようにSource Extractorによって検出された結果の半径、角度を用いて、画像データを回転、クリップする。その後、再度Source Extractorを用いる。そして、もし、検出された物体が中心の銀河と被っていなければ、その物体に対してマスクを行う。もし、中心の銀河以外の物体が中心の銀河とかぶっている場合はマスクを行わない（図\ref{fig:Rotation-ClipSepR3-SubtractedR2_image}の赤い線）。最終的に得られた画像は図\ref{fig:Rotation-ClipSepR3-SubtractedR2_image}の1番右の画像である。
+
+本研究ではVAEまたCVAEでの最小のパラメータの推定、その画像を記述するに際して、重要な物理量の推定には1番目のデータセットを用いた。なぜならば、潜在表現の抽出にはなるべくバイアスがないことが望ましく、長軸の位置が一定になるような回転、背景の物体の検出、その削除には数多くの過程を含み、必ずしも完璧ではない。なので、なるべくバイアスがかかっていない1番目のデータセットを使用した。2番目の銀河のデータセットに関しては模擬的な訓練データを複製のためのモデルの訓練に用いた。
+\begin{figure*}
+    \centering
+    \includegraphics[width=\textwidth]{chapter3/fig/Rotation-ClipSepR3-SubtractedR2_image_PlATE757-MJD52238-FIBER101.png}
+    \includegraphics[width=\textwidth]{chapter3/fig/Rotation-ClipSepR3-SubtractedR2_image_PlATE816-MJD52379-FIBER88.png}
+    \caption{銀河の大きさが均一になるようにクリップされ、長軸の位置が一定になるように回転され、さらにそこから背景の物体が削除された画像データ。1番左の画像はSDSSによって観測された実際の画像データである。そして2番目の銀河はSource Extractorの結果に基づき回転した銀河。3番目の銀河はSource Extractorの結果に基づきクリップした銀河、4番目の銀河はSource Extractorによって検出された物体である。青色は興味のある銀河であることを表し、黄色の線はそれ以外の物体であること、また、赤い線で囲まれた銀河は中心の銀河とかぶっていることを意味する。また、1番右の画像が最終的に得られた画像である。}
+    \label{fig:Rotation-ClipSepR3-SubtractedR2_image}
+\end{figure*}

@@ -1,0 +1,21 @@
+\clearpage
+\section{銀河画像の情報量の定量化}\label{chap5:sec:Q2-3}
+本研究では、第\ref{chap5:sec:Q3}章で述べたように、XAI手法を採用し、銀河画像の情報量を定量的に分析する。具体的には、Image VAEエンコーダーに対してSHAP値分析を実施した、図\ref{fig:SHAP_image}は実際の銀河（PLATE:1940-MJD:53383-FIBER254）への潜在変数への寄与を定量化した一例である。SHAP値は3$\times$128$\times$128次元の入力データから予測される4つの潜在変数のSHAP値が4$\times$3$\times$128$\times$128の次元で表現されている。この図に示されている12個（4つの潜在変数$\times$3チャンネル）の図は、各チャンネルの潜在変数予測における重要度を表している。
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{chapter5/fig/SHAP_image_plate1940_mjd53383_fiber254.png}
+    \includegraphics[width=\textwidth]{chapter5/fig/SHAP_image_plate2006_mjd53476_fiber11.png}
+        \caption{
+        SHAP分析の適用の例。銀河（PLATE:1940-MJD:53383-FIBER254とPLATE:2006-MJD:53476-FIBER11）へSHAP分析をした結果である。左の図がImage VAEのエンコーダーに実際に入力された銀河画像であり、右の12（4つの潜在変数$\times$3チャンネル）個の図はSHAP値の分布を示す。赤い色の領域はSHAP値が正の領域で、青い色の領域はSHAP値が負の領域に対応している。また、重要な箇所だけを描画しており、SHAP値の絶対値が80パーセンタイル以上の領域ののみを表示している。
+    }
+    \label{fig:SHAP_image}
+\end{figure}
+また、図\ref{fig:SHAP_image_distance_from_center}は、Image VAEエンコーダーにおける中心からの距離に基づくSHAP値分析の結果を示している。ここでの3色の線は、それぞれ銀河画像のR（赤）、G（緑）、B（青）チャンネルに対応している。Rチャンネルは古い星や冷たい天体、例えば赤色巨星や星間ダストの領域を強調しており、Gチャンネルは星や星雲のバランスが最も明確になる中間の可視スペクトルを表している\citep[e.g.,][]{lupton_preparing_2004,yang_automated_2015}。Bチャンネルは、より熱く若い星や星形成領域を強調し、特定の宇宙塵やガスの存在を示唆している。全体的に、BチャンネルのSHAP値は最も低く、Rチャンネルの影響が最も大きいことが分かる。RチャンネルとGチャンネルは中心部でのSHAP値が最も高く、中心から離れるにつれて低下する傾向にあるが、Bチャンネルでは中心から40ピクセルの範囲で最大値に達した後、急激に低下する。これは、Bチャンネルの情報が主にディスク領域で重要であることを示している。図\ref{fig:SHAP_image}で見ると、BチャンネルのSHAP値は中心部ではほとんどなく、主に円盤部分に集中していることがわかる。さらに、すべてのチャンネルに共通して見られる特徴として、中心から10ピクセルあたりの範囲でのSHAP値の急激な低下が挙げられる。つまり、銀河の物理量と形態を示し、3$\times$128$\times$128次元の銀河画像を再構築する情報量を含むその少数の潜在変数は銀河画像の特定の領域のみによって特徴づけられることを示唆している。
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{chapter5/fig/SHAP_image_distance_from_center.png}
+    \caption{
+    中心からの距離の関数としてのSHAP値。これはImage VAEのエンコーダーにSHAP値分析をした結果である。縦軸は中心からの半径Rと厚さ2ピクセルの球殻に含まれるピクセルのSHAP値の絶対値の平均値であり。この4つの図はD$_{1}$からD$_{4}$へのSHAP値である。また、赤色、緑色、青色の3色の線は画像のRGB（赤、青、緑）のチャンネルに対応している。
+    }
+    \label{fig:SHAP_image_distance_from_center}
+\end{figure}

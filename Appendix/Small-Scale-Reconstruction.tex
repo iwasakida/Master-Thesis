@@ -1,0 +1,20 @@
+\chapter{小スケールの再構成精度}\label{appendix:small_scale}
+VAEによる小スケールの再構成を図\ref{fig:appendix:Reconstruction_small_scale}に示す。図\ref{fig:appendix:Reconstruction_small_scale}は、変数が2のVAEであっても、強度の低い輝線も無視されることなく再構成していることがわかる。
+\begin{figure*}[ht]
+    \centering
+    \includegraphics[width=\textwidth]{chapter4/fig/reconstruction small scalse vs parameter OII 3727.092-910-52377-540.pdf}
+    \includegraphics[width=\textwidth]{chapter4/fig/reconstruction small scalse vs parameter H delta 4102.89-2027-53433-196.pdf}
+    \includegraphics[width=\textwidth]{chapter4/fig/reconstruction small scalse vs parameter H gamma 4341.68-529-52025-52.pdf}
+    \includegraphics[width=\textwidth]{chapter4/fig/reconstruction small scalse vs parameter H beta 4862.68-948-52428-194.pdf}
+    \includegraphics[width=\textwidth]{chapter4/fig/reconstruction small scalse vs parameter OIII 4960.295 and 5008.240-1757-53083-163.pdf}
+    \includegraphics[width=\textwidth]{chapter4/fig/reconstruction small scalse vs parameter OI 6302.046-572-52289-249.pdf}
+\end{figure*}
+\begin{figure*}[ht]
+    \centering
+    \ContinuedFloat
+    \includegraphics[width=\textwidth]{chapter4/fig/reconstruction small scalse vs parameter NIII 6549.86 and Halpha 6564.61 and NII 6585.27-732-52221-387.pdf}
+    \includegraphics[width=\textwidth]{chapter4/fig/reconstruction small scalse vs parameter SII 6718.29 and 6732.67-816-52379-280.pdf}
+    \caption{小スケールの再構成精度。５つの異なる輝線のVAEによる再構成SEDを図示している。黒色の線が入力のSEDを表し、赤い線が再構築SEDを表す。右から左に、変数が2,3,4,5,6のVAEの再構築SEDに対応する。また上から、[O II]、H delta、H gamma、H beta、[O III]、[O I]、[N II]とH$\alpha$とS IIの輝線に対応する。}
+    \label{fig:appendix:Reconstruction_small_scale}
+\end{figure*}
+

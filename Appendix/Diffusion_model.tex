@@ -1,0 +1,42 @@
+\chapter{拡散モデルによる画像ノイズ除去とデータ生成}\label{appendix:DF}
+また、もう一つの方法は生成モデルを用い、模擬的な訓練データを複製することである。そこで私は、様々な物理量の条件のもとで訓練されたCVAEとConditional Diffusion Model（拡散モデル）によるデータ生成を行った。VAEは高速で大量のデータを生成することができるが、全体的な像がぼやけるという欠点がある。Diffusion Modelは、元データにノイズが徐々に付加されていき、最終的にガウシアンノイズとなるという前提を置き、その逆のプロセスをモデル化することでデータを生成する手法であり、VAEと違いぼやけた像でなく、高精度のデータを生成することができる。
+実際に拡散モデルを訓練するにあたり、本研究では以下の2種類の銀河画像のデータセットを使用した。（第\ref{chap3:Image}章参照）
+\begin{enumerate}
+    \item 銀河の大きさが均一になるようにクリップされた画像データ。
+    \item 銀河の大きさが均一になるようにクリップされ、長軸の位置が一定になるように回転され、さらにそこから背景の物体が削除された画像データ。
+\end{enumerate}
+図\ref{fig:Denosing_process}と図\ref{fig:Denosing_process2}は拡散モデルの生成の過程である。ウシアンノイズから1000回ノイズ除去を行うことで、最終的に銀河が画像を生成してる。拡散モデルはその性質から、画像のノイズ除去としてる使用できる。任意のノイズレベル（ここでいうstep数）から連続的に拡散モデルを使用することで、多様なノイズ状況から綺麗な銀河画像を得ることができる。また、図\ref{fig:Generated_image}と図\ref{fig:Generated_image2}は拡散モデルによって生成された銀河画像である。このように、拡散モデルを用いることで高精度な銀河画像を生成することができる。
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\textwidth]{Appendix/fig/Denosing_process.png}
+    \caption{拡散モデルによる、画像生成の過程。1000step目に対応する完全なノイズから1000回のノイズ除去を行うことで、1stepの画像に対応する綺麗な画像が生成できる。}
+    \label{fig:Denosing_process}
+\end{figure}
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\textwidth]{Appendix/fig/Denosing_process_2-0-Rotation-ClipSepR3-SubtractedR2.png}
+    \caption{拡散モデルによる、画像生成の過程。1000step目に対応する完全なノイズから1000回のノイズ除去を行うことで、1stepの画像に対応する綺麗な画像が生成できる。}
+    \label{fig:Denosing_process2}
+\end{figure}
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\textwidth]{Appendix/fig/Generated_image.png}
+    \caption{拡散モデルによる、ランダムなノイズから生成された画像。銀河の大きさが均一になるようにクリップされた画像データと同様な画像を生成するように訓練された拡散モデルを用いた。}
+    \label{fig:Generated_image}
+\end{figure}
+
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\textwidth]{Appendix/fig/Generated_image_2-0-Rotation-ClipSepR3-SubtractedR2.png}
+    \caption{拡散モデルによる、銀河の大きさが均一になるようにクリップされ、長軸の位置が一定になるように回転され、さらにそこから背景の物体が削除された画像データを用いて訓練された拡散モデルを用いた。}
+\label{fig:Generated_image2}
+\end{figure}
+
+通常の拡散モデルではランダムな銀河画像しか生成できない。そこで、我々は条件付き拡散モデルを作成した。図\ref{fig:Generated_image_SM_SFR}は星質量と星形成率によって訓練された拡散モデルによって生成された銀河画像である。高い星質量と低い星形成率に対応する左下の銀河画像は赤く、早期型銀河に対応し、低い星質量と高い星形成率に対応する上下の銀河画像は青い、淡く青い銀河を生成しており、条件データに基づく銀河画像の生成ができていることがわかる。またこれは生成モデルであるので、通常のCNNと違い、内在的な銀河画像の特性を学習してる。
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\textwidth]{Appendix/fig/Generated_image_SM_SFR.png}
+    \caption{星質量と星形成率の条件付き拡散モデルにより生成された銀河画像。左に行くほど、星質量が大きな銀河画像に対応し、上に行くほど星形成率が高い銀河画像に対応する。}
+\label{fig:Generated_image_SM_SFR}
+\end{figure}

@@ -1,0 +1,14 @@
+\chapter{他の多様体学習での結果}\label{appendix:TSNE}
+VAEでの結果と比較するために、今回はt-distributed Stochastic Neighbor Embedding\citep[t-SNE;][]{maaten_visualizing_2008}、AE、PCAを用いた。t-SNEは、高次元空間におけるデータポイント間の類似性を、低次元空間でのポイント間の確率的な類似性に変換することである。t-SNEはデータポイント間の局所的な構造を保持するのに優れており、クラスタリングや異常値の検出などに有効とされている。しかし、t-SNEは比較的計算コストが高いという欠点があり、また、結果の解釈はVAEのように容易ではない。生成された低次元表現はランダムな初期値に依存するため、異なる実行で異なる結果が得られる。また、高次元空間における大域的な構造を必ずしも保持しないため、全体的なデータの分布に関する解釈は難しい。t-SNEで得られた多様体上での物理量の分布を図\ref{fig:TSNE}に示し、また、PCAで得られた多様体上での物理量の分布を図\ref{fig:PCA}に示す。
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Appendix/fig/TSNE.png}
+    \caption{t-SNEで得られた多様体上での物理量の分布。各ピクセルの色は各ビン内で計算された物理量の中央値を示している。これらの物理量は\cite{salim_galex-sdss-wise_2016}によって導出されたものである。}
+    \label{fig:TSNE}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Appendix/fig/PCA.png}
+    \caption{PCAで得られた多様体上での物理量の分布。各ピクセルの色は各ビン内で計算された物理量の中央値を示している。これらの物理量は\cite{salim_galex-sdss-wise_2016}によって導出されたものである。}
+    \label{fig:PCA}
+\end{figure}

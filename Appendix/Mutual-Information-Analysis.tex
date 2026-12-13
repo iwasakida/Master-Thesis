@@ -1,0 +1,20 @@
+\chapter{潜在変数と潜在変数間の相互情報量解析}\label{appendix:Mutual_information_extended}
+章\ref{chap5:sec:Q1}では4変数のVAEのみ議論した。図\ref{fig:MI_values}では4変数のVAEとの各物理量との相関を議論した。2パラメーターのVAEから7パラメーターVAEの潜在変数と物理量の相互情報量を計算した。そして、すべてのモデルにおいて、D$_{1}$は星質量と高い相関を示し、D$_{2}$は星質量と高い相関を示すことがわかった。軸の取り方かが任意のVAEの潜在変数にPCAをかけることは、このように異なるパラメーター間の潜在変数を比較し、理解する上で重要である。
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\textwidth]{Appendix/fig/mutual_information_VAE2.pdf}
+    \includegraphics[width=0.8\textwidth]{Appendix/fig/mutual_information_VAE3.pdf}
+    \includegraphics[width=0.8\textwidth]{Appendix/fig/mutual_information_VAE4.pdf}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \ContinuedFloat % Add this command to continue the figure numbering
+    \includegraphics[width=0.8\textwidth]{Appendix/fig/mutual_information_VAE5.pdf}
+    \includegraphics[width=0.8\textwidth]{Appendix/fig/mutual_information_VAE6.pdf}
+    \includegraphics[width=0.8\textwidth]{Appendix/fig/mutual_information_VAE7.pdf}
+    \includegraphics[width=0.8\textwidth]{Appendix/fig/mutual_information_VAE8.pdf}
+    \caption{
+         潜在変数と物量量との相関関係。この図は8個の小さな図で構成される7個の図で構成されている。7個のそれぞれの図は2パラメーターから8パラメーターのVAEの潜在変数と$M_{*}$、星形成率（SFR）、比星形成率（sSFR）、金属量, がExponential $\tau$、速度分散、Bバンドでの減光、Vバンドの８個の物理量との相互情報量を示している。y軸は相互情報量を表し、x軸は4つの潜在変数に対応している。
+    }
+\end{figure}

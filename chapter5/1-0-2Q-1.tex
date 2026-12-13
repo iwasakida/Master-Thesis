@@ -1,0 +1,37 @@
+\clearpage
+\section{CVAEによる潜在表現への制限}
+前章の議論から、銀河のSEDに寄与するものは星質量と星形成率であることがわかった。また、SEDから抽出された4つの変数の内、D$_{1}$とD$_{2}$は星質量と星形成率と強い相関を示す。次にこの章ではCVAEによる潜在表現を用いて、その二つの物理量の他にどのような要素が重要であるかを議論する。第\ref{chap2:sec:CVAE}章で説明した通り、目的関数の最適化において不利になるため、CVAEは条件データに依存しない新しい情報を潜在表現から抽出することができる。あるConditionの元で訓練されたCVAEで得られた潜在変数をD$_{\text{Condition}},_{i}$と表すとする。図\ref{fig:Reconstruction_CVAE_M_Feature}は星質量で条件付けされた2変数のCVAEの潜在空間での物理量の分布である。また、図\ref{fig:Reconstruction_CVAE_SFR_Feature}は星形成率で条件付けされた2変数のCVAEの潜在空間での物理量の分布である。図\ref{fig:Reconstruction_CVAE_M_Feature}はからわかるように、星質量で条件付けすることでD$_{M_*},_{1}$と星質量との相関はなくなり、D$_{M_*},_{1}$が星形成率と連続的な変化を示すことがわかる。同様に、星形成率で条件付けすることでD$_{\text{SFR}},_{2}$と星質量との相関がなくなっていることがわかる。
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\textwidth]{chapter5/fig/CVAE_M_Feature.png}
+    \caption{星質量で条件付けされたCVAEの潜在空間。星質量で条件付けされた2変数のCVAEの潜在空間での物理量の分布。左から右にかけての図は、潜在空間における星質量($M_{*}$)、星形成率（SFR）、比星形成率（sSFR）の分布を示している。各ピクセルの色は各ビン内で計算された物理量の中央値を示している。これらの物理量は\cite{salim_galex-sdss-wise_2016}によって導出されたものである。}
+    \label{fig:Reconstruction_CVAE_M_Feature}
+\end{figure} 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{chapter5/fig/CVAE_SFR_Feature.png}
+    \caption{星質量で条件付けされたCVAEの潜在空間。星質量で条件付けされた2変数のCVAEの潜在空間での物理量の分布。左から右にかけての図は、潜在空間における星質量($M_{*}$)、星形成率（SFR）、比星形成率（sSFR）の分布を示している。各ピクセルの色は各ビン内で計算された物理量の中央値を示している。これらの物理量は\cite{salim_galex-sdss-wise_2016}によって導出されたものである。}
+    \label{fig:Reconstruction_CVAE_SFR_Feature}
+\end{figure} 
+このように、条件データを加えることで、CVAEの潜在空間に制限をかけ、既知の情報を取り除くことができる。この性質を用いて、星質量と星形成率で条件付けされたCVAEを用いて、既存の星質量と星形成率では捉えられていない物理量について調べる。図\ref{fig:Reconstruction_CVAE_M_SFR_Feature}は星質量と星形成率で条件付けされた2変数のCVAEの潜在空間へ物理量をプロットしたものである。星質量と星形成率で条件データに含んでいるので、このCVAEの潜在空間は星質量と星形成率と全く相関を示していないことがわかる。つまり、この2変数は星質量と星形成率とは独立の情報を有しているのである。図\ref{fig:Recon_spectra_CVAE_SM_SFR_D1_D2}は星質量と星形成率で条件付けされた2変数のCVAEの星質量と星形成率を平均値で固定し、潜在変数を変えることで生成されたSEDである。D$_{M_*\text{and SFR}},_{1}$を変えると生成スペクトルの4000\AA ブレークが変化していること見れる。このブレークは4000\AA より短波長側に多くの金属元素（鉄やマグネシウムなど）による吸収線が集中しているために起こる現象であり、一般に古い星集団と高い金属量を持つことを意味する\citep[][]{balogh_differential_1999}。また、D4000値が高いかなりの数の銀河には顕著なバルジ成分があり、銀河の形態と星形成の歴史との間に相関関係があることが示唆されている\citep[e.g.,][]{haines_vimos_2016,kim_galaxy_2018}。また、D$_{M_*\text{and SFR}},_{1}$が増加するに従って、H$\alpha$や[N II]の強度は変わらないまま、[O II]と[O III]の強度が増加していることがわかる。銀河スペクトルにおける [O II]、[O III] と H$\alpha$mや[N II]の比は、その化学組成、星形成の歴史、星間物質内の物理的状態など、銀河の特徴のさまざまな側面を理解するために使用され、金属量、星形成領域の年齢、星集団の年齢に指標に主に使われる\citep[e.g.,][]{pettini_o_2004,peng_far-infrared_2020,stephenson_exploring_2023}。通常のVAEの潜在変数と違い、条件データに星質量と星形成率といった現在の銀河の情報を取り入れたことで、CVAEが銀河の星形成史や年齢といった情報をSEDから抽出したのだと考察できる。
+
+
+また、図\ref{fig:Reconstruction_CVAE_M_SFR_Feature}で、D$_{M_*\text{and SFR}},_{1}$を固定して、D$_{M_*\text{and SFR}},_{2}$を変えるとH$\alpha$をはじめとして[O II]、[O III]、H$\alpha$、[N II]の輝線の強度が強くなっていることがわかる。これらの強い輝線はHIIと活発な星形成活動の存在を示す\citep[e.g.,][]{hawley_spectrophotometry_1980,glazebrook_measurement_1998}。また強いこれら輝線は銀河の電離状態の指標となり、AGNの活動を示す\citep[e.g.,][]{bongiorno_o_2009,elitzur_evolution_2013}。これらのことから、D$_{M_*\text{and SFR}},_{1}$は銀河の金属量、年齢に当たる量であり、D$_{M_*\text{and SFR}},_{2}$は電離ガスの状態を示していると考えられる。
+
+条件データなしの通常のVAEの4つの変数の内、D$_{3}$とD$_4$は銀河電離状態を示し、D$_4$はExponential $\tau$と相関を示していた。Exponential $\tau$が銀河が星を形成するためにガスを使い切る速度を示すため、銀河年齢と相関がある。このことから、D$_{4}$はD$_{M_*\text{and SFR}},_{1}$は銀河の星形成史や年齢と相関しており、D$_{3}$はD$_{M_*\text{and SFR}},_{2}$はAGNや電離状態に対応している量ということで共通しているということがわかる。
+
+つまり、この結果はCVAEを用いることで条件データと独立な有益な潜在表現を抽出できることを示しており、星質量と星形成率で訓練することでCVAEは既存の物理量で表せていない、これらと独立な潜在表現を獲得し、それらは星形成史と年齢、そして、電離ガスの状態に対応している。また、D$_{M_*\text{and SFR}},_{1}$とD$_{M_*\text{and SFR}},_{2}$がD$_3$とD$_4$と共通の特徴を示すことはD$_1$とD$_2$と星質量と星形成率の対応関係をさらに示唆している。
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\textwidth]{chapter5/fig/CVAE_M_SFR_Feature.png}
+    \caption{星質量と星形成率で条件付けされたCVAEの潜在空間。星質量で条件付けされた2変数のCVAEの潜在空間での物理量の分布。左から右にかけての図は、潜在空間における星質量($M_{*}$)、星形成率（SFR）、比星形成率（sSFR）の分布を示している。各ピクセルの色は各ビン内で計算された物理量の中央値を示している。これらの物理量は\cite{salim_galex-sdss-wise_2016}によって導出されたものである。星質量と星形成率を条件に入れたことで、CVAEの潜在変数が、これらの物理量を相関を示さないことがわかる。}
+    \label{fig:Reconstruction_CVAE_M_SFR_Feature}
+\end{figure} 
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\textwidth]{chapter5/fig/Recon_spectra_CVAE_SM_SFR_D1_D2.png}
+    \caption{星質量と星形成率で条件付けされたCVAEにより生成されたSED。この図は星質量と星形成率で条件付けされた2変数のCVAEを用い、星質量と星形成率を全体の平均値で固定し、2変数(D$_{M_*\text{and SFR}},_{1}$とD$_{M_*\text{and SFR}},_{2}$)を変更して生成されたSED。横軸がD$_{1}$に対応し、縦軸はD$_{2}$に対応する。}
+    \label{fig:Recon_spectra_CVAE_SM_SFR_D1_D2}
+\end{figure} 
+

@@ -1,0 +1,13 @@
+\section{Conditional VAE} \label{chap2:sec:CVAE}
+Conditional VAE（CVAE）は、VAEの拡張版であり、特定の条件データを利用してVAEの出力を制御を行う。具体的には、CVAEは入力データとともに追加の条件データを使用する。図\ref{fig:CVAE}で示されるように、CVAEは条件データをエンコーダーとデコーダーの両方に組み入れることで。このアプローチにより、これによってデータ生成の過程に影響を与える。つまり、CVAEは与えられた条件に基づいたデータ生成を学習することができるのである。CVAEにおいて重要なのは、潜在空間が条件データに依存しない独自の特性を持つことです。もし条件データと潜在変数が重複する情報を持っていれば、目的関数の最適化において不利になる。このため、最適化されたCVAEは条件データに依存しない新しい情報を抽出し、表現学習において優れた性能を発揮する他に、本研究のように条件データに既存の代表的な物理量に含まれない情報を抽出することができる。CVAEの損失関数はVAEの損失関数と同様で、\ref{eq:ELBO}式で計算されます。条件データ$\bm{y}$が与えられた場合、CVAEの目的関数は次のように定義されます：
+\begin{equation}
+\begin{split}
+\mathcal{L}(\phi,\theta;\bm{x},\bm{y}) = \mathbb{E}_{q_{\phi}(\bm{z}|\bm{x},\bm{y})}[\log{p_{\theta}(\bm{x}|\bm{z},\bm{y})}] - D_{KL}[q_{\phi}(\bm{z}| \bm{x},\bm{y}) | p(\bm{z})]
+\end{split}
+\end{equation}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{chapter2/fig/Slide5.png}
+    \caption{CVAEの模式図。赤い点は条件データを表している。CVAEはエンコーディングとデコーディングのプロセスの間に条件データを取り入れている。}
+    \label{fig:CVAE}
+\end{figure}

@@ -1,0 +1,26 @@
+この章では第\ref{chap3}章で説明されたSDSSによって観測された銀河のSEDと銀河画像で訓練されたVAEの結果について議論する。VAEの精度を理解する上でこの章ではVAEが入力データ精度よく再構築できているか、また、VAEによって抽出された潜在変数が銀河の特徴を反映しているかを議論する。
+\section{VAEのSEDへの適用}
+\subsection{SED再構築精度}
+図\ref{fig:Reconstruction_spectra}は、異なる数のパラメーターを持つVAEによって再構成されたスペクトルを示している。図中の黒線は元の入力スペクトルを、赤線はVAEによって再構成されたスペクトルを表ている。図の下部には、再構成されたスペクトルと元の入力値との残差を示す。特筆すべきは、わずか2変数のVAEでも、絶対値が大きい輝線を除き、再構成スペクトルと入力値の残差が3σ以内であることがわかる。また、図\ref{fig:Reconstruction_spectra}には、再構成誤差が低い順にスペクトルが並べられており、輝線が多い銀河に対してVAEの再構成精度が低下する傾向が見られる。これはVAEのぼやけた画像を生成する特性に起因してる。一方で、図\ref{fig:Reconstruction_small_scale}は、各輝線と吸収線に焦点を当てた再構成スペクトルを示しており、2変数の場合でも、全ての輝線と吸収線が無視されることなく再現されていることがわかる。再構成の精度は、輝線の絶対値の大きさとは無関係であり、Hαや[O II]のような強い輝線においても、誤差は3σ以内に収まっている。4変数以上のVAEでは、絶対値が高い輝線の箇所を3σ以内の誤差で再現できていることが分かる。
+\begin{figure}[!ht]
+    \centering
+    \includegraphics[width=\textwidth]{chapter4/fig/reconstruction vs parameter 2657-54502-133.pdf}
+    \includegraphics[width=\textwidth]{chapter4/fig/reconstruction vs parameter 926-52413-635.pdf}
+    \includegraphics[width=\textwidth]{chapter4/fig/reconstruction vs parameter 1385-53108-579.pdf}
+    \includegraphics[width=\textwidth]{chapter4/fig/reconstruction vs parameter 784-52327-258.pdf}
+    \includegraphics[width=\textwidth]{chapter4/fig/reconstruction vs parameter 1602-53117-310.pdf}
+    \caption{VAEよる再構成精度のパラメーターの数の依存性。5つの異なる銀河のSEDのVAEによる再構成SEDを図示している。黒色の線が入力のSEDを表し、赤い線が再構築SEDを表す。右から左に、変数が2,3,4,5,6のVAEの再構築SEDに対応する。}
+    \label{fig:Reconstruction_spectra}
+\end{figure}   
+
+\begin{figure*}[!ht]
+    \centering
+    \includegraphics[width=\textwidth]{chapter4/fig/reconstruction small scalse vs parameter OII 3727.092-910-52377-540.pdf}
+    \includegraphics[width=\textwidth]{chapter4/fig/reconstruction small scalse vs parameter OIII 4960.295 and 5008.240-1757-53083-163.pdf}
+    \includegraphics[width=\textwidth]{chapter4/fig/reconstruction small scalse vs parameter OI 6302.046-572-52289-249.pdf}
+    \includegraphics[width=\textwidth]{chapter4/fig/reconstruction small scalse vs parameter NIII 6549.86 and Halpha 6564.61 and NII 6585.27-732-52221-387.pdf}
+    \includegraphics[width=\textwidth]{chapter4/fig/reconstruction small scalse vs parameter SII 6718.29 and 6732.67-816-52379-280.pdf}
+    \caption{小スケールの再構成精度。５つの異なる輝線のVAEによる再構成SEDを図示している。黒色の線が入力のSEDを表し、赤い線が再構築SEDを表す。右から左に、変数が2,3,4,5,6のVAEの再構築SEDに対応する。また上から、[O II]、[O III]、[O I]、[N II]とH$\alpha$とS IIの輝線に対応する。他の輝線の再構成は付録\ref{appendix:small_scale}参照。}
+    \label{fig:Reconstruction_small_scale}
+\end{figure*}
+\clearpage

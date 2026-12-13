@@ -1,0 +1,24 @@
+\chapter{本研究で使用したモデルのArchitecture}\label{appendix:Model_Architecture}
+図\ref{fig:VAE_Architecture}は本研究で採用したVAEのArchitectureの模式図である。Image VAEの模式図もこれと同様であり、Conv1DとBatchNorm1Dの箇所がConv2DとBatchNorm2Dに置き換わっている。図\ref{fig:SED_model_summary}と図\ref{fig:Image_model_summary}はSED VAEとImage VAEのモデルの各層での出力の形がどのように変化していくかをまとめた表である。Image VAEのモデルがSED VAEのモデルより大きくないのはImage VAEの入力はpng形式であり、情報が量子化されているからである。
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{Appendix/fig/Slide8.png}
+    \caption{
+        本研究で採用した変分オートエンコーダー（VAE）のArchitectureの模式図。このArchitectureでは、異なる機能を表すために色分けされた複数のブロックが使用されている。青色のブロックは「ConvBlock」を示し、1次元畳み込み（Conv1D）、バッチ正規化（BatchNorm1D）、そして正則化のためのランダムな接続ドロップ（Dropout1D）を含む。灰色のブロックは「LinearBlock」で、全結合層（Linear）、小さな負の傾斜を持つ活性化関数（LeakyReLU）、および過学習を防ぐための正則化（Dropout）が含まれている。黄色いブロックは「ConvTBlock」を表し、逆畳み込み（ConvTranspose1D）、バッチ正規化（BatchNorm1D）、活性化関数（LeakyReLU）、正則化のためのDropout1Dが組み込まれている。中央の2つの白いブロックは多次元特徴マップを1次元ベクトルに変換（Flatten）、及びその逆操作（Unflatten）を行う。最後の白いブロックには、1次元畳み込み（Conv1D）、ReLU活性化関数（nn.ReLU）、形状変更（Flatten）、全結合層（Linear）、及びReLUが含まれ、入力xに合わせた出力形状の生成する。これらのブロックは、VAEが入力xを効率的にエンコードし、出力$\hat{x}$をデコードし、複雑な潜在パターンzを生成することを可能にする。ConvBlock層は逐次データから特徴を抽出し、LinearBlock層は中間処理を担い、ConvTBlock層はデータの再構築を行う。FlattenおよびUnflatten操作はデータの形状変更を扱い、再パラメータ化トリックは潜在空間の分布(z)を表現するために、学習可能な平均(μ)と標準偏差(σ)のパラメータを導入している。
+    }
+    \label{fig:VAE_Architecture}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\textwidth]{Appendix/fig/SED_model_summary.png}
+    \caption{SEDへの変分オートエンコーダー（VAE）のArchitecture。各層のータイプ、出力形状、およびパラメータ数が示している。このモデルはConv1d、BatchNorm1d、LeakyReLU、\\ Flatten、Linear、Unflatten、ConvTranspose1d、およびTanhレイヤーを含んでおり、合計で48,810,961のパラメータを持つ。入力サイズは0.02MB、順伝播/逆伝播パスのサイズは7.68MB、パラメータのサイズは186.28MBで、推定総サイズは193.89MBである。}
+    \label{fig:SED_model_summary}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\textwidth]{Appendix/fig/Image_model_summary.png}
+    \caption{銀河画像への変分オートエンコーダー（VAE）のArchitecture。各層のータイプ、出力形状、およびパラメータ数が示している。このモデルはConv2d、BatchNorm2d、LeakyReLU、\\ Flatten、Linear、Unflatten、ConvTranspose2d、およびTanhレイヤーを含んでおり、合計で34,966,603のパラメータを持つ。入力サイズは0.19MB、順伝播/逆伝播パスのサイズは12.16MB、パラメータのサイズは133.39MBで、推定総サイズは145.73MBである。}
+    \label{fig:Image_model_summary}
+\end{figure}

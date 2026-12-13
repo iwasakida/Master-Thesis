@@ -1,0 +1,8 @@
+\subsection{条件データに基づくSEDの再構築}
+図\ref{fig:Reconstruction_CVAE_SMvsSFR}は星質量と星形成率と一つの潜在変数を用いて訓練されたCVAEによって再構成されたSEDの図である。横軸は星質量に対応し、縦軸は星形成率に対応してる。SEDはその星質量と星形成率に対応するSEDである。図\ref{fig:Reconstruction_CVAE_SMvsSFR}の左下の星質量が重く、星形成率の低い銀河は早期型銀河のSEDであることがわかる。早期型銀河は、最近の星形成活動がほとんどまたは全くないという特徴を持おり、これは、SEDにおいて赤外線や紫外線の強い放射が少ないとされる。また、これらの銀河のSEDは、主に古い星の集団によって形成されており、そのため、赤外線と可視光スペクトルの領域での放射が顕著である。星間ガスや塵が少ないため、SEDには星間物質による放射や吸収がほとんど見られないという特徴がる。また若い星や活発な星形成領域が少ないため、SEDは比較的平滑な曲線になることが挙げられる。上記のことから図\ref{fig:Reconstruction_CVAE_SMvsSFR}の左下の星質量が高く、星形成率の低いSEDは早期型銀河の特徴に対応してることがわかる。また縦軸に沿って再構成SEDを見ると星形成率の増加に伴い、H$\alpha$などの輝線の強度が増加していることがわかる。これも星形成活動と銀河のSEDとの関係と整合的である\citep[e.g.,][]{kennicutt_star_1998,glazebrook_measurement_1999,villar_star_2011,twite_h_2012,tacchella_h_2022}。そのことからCVAEが銀河の物理的性質をうまく捉え、条件データに基づくSEDの再構築ができていることがわかる。
+\begin{figure*}[!ht]
+    \centering
+    \includegraphics[width=\textwidth]{chapter4/fig/Recon_spectra_CVAE_SMvsSFR.png}
+    \caption{条件データに基づくSED生成。星質量と星形成率と一つの潜在変数を用いて訓練されたCVAEによって生成されたSEDの図である。横軸は星質量に対応し、縦軸は星形成率に対応してる。}
+    \label{fig:Reconstruction_CVAE_SMvsSFR}
+\end{figure*}   

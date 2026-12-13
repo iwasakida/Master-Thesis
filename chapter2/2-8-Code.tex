@@ -1,0 +1,30 @@
+\section{研究環境: Pythonとそのモジュールの活用} \label{Python}
+本研究では、Pythonを主なプログラミング言語として採用した。Pythonは、その柔軟性と豊富なライブラリにより、科学研究において広く使用されている言語である\citep[][]{van_rossum_python_1995,pilgrim_dive_2009,van_rossum_python_2009}。本研究で使用した主要なPythonモジュールとその使用用途をいかにまとめる。
+\begin{itemize}
+    \item NumPy\\
+    数値計算を行うための基本的なモジュール。配列操作や数学関数の計算に使用\citep[][]{harris_array_2020}。
+    \item scipy\\
+    科学技術計算に広く用いられるモジュール。最適化、統計処理に使用\citep[][]{virtanen_scipy_2020}。
+    \item pandas\\
+    データの整理、操作、分析に使用したデータ構造と分析ツールの集合\citep[][]{mckinney_data_2010,team_pandas-devpandas_2020}。
+    \item Matplotlib \\
+    データの可視化のモジュール。本研究のグラフや図の作成された\citep[][]{hunter_matplotlib_2007}。
+    \item Seaborn \\
+    データの可視化のモジュール。Matplotlibよりもグラフのデザイン性が高かく、複雑な図の作成が可能。本研究のグラフや図の作成された\citep[][]{waskom_mwaskomseaborn_2017}。
+    \item Astropy \\
+    天文学のデータ処理に特化したモジュール。、データの読み込み、処理、分析、単位計算に使用。 \citep[][]{the_astropy_collaboration_astropy_2013,the_astropy_collaboration_astropy_2018,the_astropy_collaboration_astropy_2022}。
+    \item PyTorch\\
+    機械学習モデル、自動微分の代表的なフレームワーク。特にVAEの開発と訓練に使用\citep[][]{paszke_automatic_2017,paszke_pytorch_2019}。
+    \item scikit-learn\\
+    機械学習のアルゴリズムやデータ前処理に使用\citep[][]{pedregosa_scikit-learn_2011}。
+    \item tsne\\
+    代表的な多様体学習のモジュール\citep[][]{maaten_visualizing_2008}。VAEとの比較に使用。
+    \item shap\\
+    さまざまなタイプの機会学習モデルに特化したSHAP値の計算手法を提供\citep[][]{lundberg_unified_2017}。
+    \item sep (source extractor)\\
+    画像からの天体の検出に使用\citep[][]{bertin_sextractor_1996,barbary_sep_2016}。
+    \item PIL\\
+    画像の処理に使用\citep[][]{umesh_image_2012,clark_pillow_2015}。
+    \item OpenCV\\
+    画像処理やコンピュータービジョンに関連する処理に使用\citep[][]{bradski_opencv_2000}。
+\end{itemize}

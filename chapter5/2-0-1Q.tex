@@ -1,0 +1,15 @@
+\clearpage
+\section{銀河画像の適切な表現に必要な変数の数}\label{chap5:sec:Q2-1}
+図\ref{fig:loss_image}に基づき、BICの観点から銀河画像には4つの変数が必要であることが明らかになった。第\ref{chap5:sec:Q1}章での議論と同様に、4変数のImage VAEの潜在変数からPCAによって導出された潜在変数D${1}$からD${4}$について考察する。図\ref{fig:Recon_image_vae}は、個々の潜在変数を変更することで生成された画像を示しており、その際に他の変数はすべて0に固定されている。図\ref{fig:Recon_image_vae}からは、D${1}$を変更すると銀河の楕円率が変化することが分かる。D${1}$を負から正に変化させると、縦長の銀河から横長の銀河へと連続的に変化する様子が観察される。同様に、D${2}$を変更することで銀河の傾斜角が変化することが確認できる。D${2}$を負から正に変えると、銀河面が左上から右上へと変わる変化が見られる。また、D${3}$の変化により銀河の色が変わることが明らかで、D${3}$を負から正に変えると、赤く古い星の集団を持つ典型的な赤い楕円銀河から、若い星の集団で活発な星形成をしている青い銀河へと変化する。図\ref{fig:Feature_extraction_image}では、D$3$は星質量と連続的な相関を示している。だが、D$3$に沿った低質量銀河から高質量銀河への連続的な変化が示されており、これは生成された銀河画像の変化と整合性ではないが。ただし、これはD${1}$も星質量と相関しているにもかかわらず、他の潜在変数を固定しているためである可能性がある。D${2}$は星形成率および比星形成率との相関が確認されている。これら4つの潜在変数の内、2つが星質量と星形成率と相関するという大まかな関係は、第\ref{chap4:SED_feature}章で議論された銀河SEDと潜在表現の関係と一致している。D${4}$の変化は銀河の中心部の明るさと全体的な光度の変化に関連しており、これは光度に関連した量であると考えられる。
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\textwidth]{chapter5/fig/Recon_image_vae_changingD1.png}
+    \includegraphics[width=0.8\textwidth]{chapter5/fig/Recon_image_vae_changingD2.png}
+    \includegraphics[width=0.8\textwidth]{chapter5/fig/Recon_image_vae_changingD3.png}
+    \includegraphics[width=0.8\textwidth]{chapter5/fig/Recon_image_vae_changingD4.png}
+    \caption{
+        Image VAEよって生成された銀河画像。この図は、他の潜在変数を0に保ったまま、一つの潜在変数を変化させるだけで生成される銀河画像がどのように変わるかを図示している。縦方向の4つの図ははそれぞれ異なるパラメータ（D$_{1}$からD$_{4}$）の潜在変数に対応しており、横方向の5つの図は変化させた潜在変数に対応している。
+    }   
+    \label{fig:Recon_image_vae}
+\end{figure}

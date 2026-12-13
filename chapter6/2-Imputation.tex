@@ -1,0 +1,20 @@
+\section{データ補間}
+大気吸収などにより生じる不完全データは、天文学分野において一般的な問題である。従来の機械学習モデルは欠損データに対応しておらず、何らかの形でのデータ補完が必要となる。本研究では、SEDからランダムに25\%から95\%のデータポイントを削除し、線形補間を施したデータを用いて、VAEモデルの性能を評価した。さらに、訓練データにおいてランダムに25\%から95\%のデータポイントが削除されたケースについて、Imputation VAE（IVAE）とk-Nearest Neighbors（kNN）補間法を比較検討した。kNN補間法は、欠損値を持つデータポイントに対して、最も近いk個の隣接データポイントを用いて欠損値を推定する手法である。図\ref{fig:loss vs mask ratio imputaion}は、異なる欠損率（0～95\%）における再構成誤差を示している。結果として、通常のVAEは60\%以下の欠損率で優れた性能を示すが、それを超えるとIVAEの再構成誤差が低下することが明らかとなった。特に、IVAEは高い欠損率でも一貫した性能を維持し、驚くべきことに95\%欠損していた場合でも、ほぼ精度を損なうことなく再構成が可能であった。図\ref{fig:loss vs mask ratio imputaion}にkNNの結果が含まれていないのは、kNNが非常に時間を要するためである。たとえば、32のSEDの10\%のデータ点を補間するのに、8CPUと15GBのメモリを使用して約140秒を要し、これは図\ref{fig:loss vs mask ratio imputaion}のような図を作成するのに約12年かかる計算となる。対照的に、VAEは8CPU環境で約8万の銀河SEDの補間をわずか3分で完了し、欠損値の数に関わらずこの速度は変わらない。GPU環境では、処理速度がさらに30倍以上向上することが期待される。図\ref{fig:reconstruction masked spectra}は、マスクされたデータからVAEとIVAEを用いて再構成したSEDを示している。欠損率が80\%を超えると、VAEの輝線の再構成精度は低下するが、IVAEは高い欠損率にも関わらず、輝線を効果的に再構成できることが確認された。
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.5\textwidth]{chapter6/fig/loss vs mask ratio imputaion.pdf}
+    \caption{
+        欠損値の割合(Mask Ratio)の関数としての平均二乗誤差（MSE）。横軸は入力のSEDの欠損値の割合示す。Mask Ratio=0においてのVAEのMSEが1になるように規格化されている。
+        }
+    \label{fig:loss vs mask ratio imputaion}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.1\textwidth]{chapter6/fig/reconstruction vs masked ratio 2373-53768-335.pdf}
+    \includegraphics[width=1.1\textwidth]{chapter6/fig/reconstruction vs masked ratio 1020-52721-519.pdf}
+    \caption{
+        異なる欠損値の割合(Mask Ratio)から再構成された銀河スペクトル(Plate:2373-Mjd:53768-Fiber:335（一番目の図）とPlate:1020-Mjd:52721-Fiber:519,二番目の図)。SEDは左から右に行くに従ってMask Ratioが高くなる。それぞれの図の上が通常のVAEで下の図がIVAEによる再構成SEDである。Mask Ratio=0においてのVAEのMSEが1になるように規格化されている。
+        }
+    \label{fig:reconstruction masked spectra}
+\end{figure}

@@ -1,0 +1,5 @@
+この章では本研究で使用したデータおよびその前処理を説明する。本研究では、the Sloan Digital Sky Survey（SDSS）から観測された約32万個の銀河スペクトルのデータセットと銀河画像を使用した
+\citep[][]{adelman-mccarthy_sixth_2008,abazajian_seventh_2009,ahn_ninth_2012,ahn_tenth_2014,aguado_fifteenth_2019,ahumada_16th_2020,abdurrouf_a}。
+図\ref{fig:Row_spectra}と図\ref{fig:Row_images}はSDSSによって観測された実際の銀河スペクトルと画像である。図中に存在する番号は銀河に対応する識別番号である。PLATEはSDSS望遠鏡のカメラで使用される、天体の位置に合わせて配置された穴がある大きな円形のアルミニウムプレート、MJD (Modified Julian Date)は、観測が行われた正確な日付を示すために使用され、1858年11月17日の真夜中から数え始める天文学の時間計算をさし、FIBERは、特定の天体からの光を収集するために、SDSSのプレートの各穴に挿入されたファイバーオプティックケーブルに対応する。 SDSSは北天を中心とした全天の約1/4の天域の可視光による撮像分光サーベイであり、このサーベイは、広範囲にわたる天体の詳細な画像とスペクトルデータを収集している。生成モデルがより多くの銀河スペクトルと画像の多様性を学習し、有益な潜在変数を獲得するために、SDSSによる観測データを使用した。
+
+またCVAEを訓練する際の銀河の物理量はGALEX SDSS WISE Legacy Catalog\citep[GSWLC;][]{salim_galex-sdss-wise_2016}とReference Catalog of galaxy SEDs\citep[RCSED;][]{chilingarian_rcsedvalue-added_2017}の二つのカタログから提供されたものを使用した。

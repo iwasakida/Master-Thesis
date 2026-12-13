@@ -1,0 +1,94 @@
+\section{銀河のSEDの適切な表現に必要な変数の数}\label{chap5:sec:Q1}
+BICの観点から銀河のSEDの適切な表現には4っつの変数が必要であることがわかった。VAEの潜在変数からPCA変換された値として定義された潜在変数D$_{1}$からD$_{4}$を元に議論を進める。ここでのPCA変換はパラメータの数を変更しないため、情報の損失なしに重要な変動を識別し可視化するために用いた\citep[][]{pearson_liii_1901}。PCA変換前のVAE潜在空間では、軸の取り方が任意であり、データの最も意味のあるまたは解釈可能な方向と一致していない可能性がある。これは軸の取り方の任意性は異なる変数のVAEの潜在空間の比較を困難にする。そのため、潜在変数にPCAを適用することで、データ内の最も顕著なパターンや傾向を識別し可視化することができ、潜在空間のより解釈可能で直感的な表現が可能になる。このようなアプローチは先行研究でも行われている\citep[e.g.,][]{portillo_dimensionality_2020, pat_reconstructing_2022}。これから議論ではVAEによって抽出された潜在変数をPCAをこない分散が大きい順にD$_{1}$、D$_{2}$、D$_3$、D$_4$と名づけることとする。。これにより定義された変数D$_{1}$からD$_{4}$は、それぞれ総分散の34\%、32\%、18\%、16\%の分散を説明している。
+
+図\ref{fig:spectra_change}が示す生成スペクトルは、個々の潜在変数を変更して得られたものであり、他の変数はすべて0にしている。D$_{1}$を変更すると（図\ref{fig:spectra_change}のパネルA参照）、生成スペクトルの4000\AA ブレークが変化し、おおよその進化段階と銀河タイプの変化が見られる。D$_1$の値が高い上部のスペクトルは、星形成銀河の特徴に似ており、D$_1$の値が低い下部のスペクトルは、静止銀河のスペクトルを示している。長波長で優勢な連続体は、短波長で明るいスペクトルを示す若くて熱い星に対して、より古く、冷たい星の集団を示唆している\citep[e.g.,][]{haines_vimos_2016,kim_galaxy_2018}。D$_1$を増加させると、銀河のISMでO型星やB型星からのUV光子によってイオン化されたガスが増加し、その結果として輝線の強度が増すことも示される。潜在変数と物理的特性との関係を確立するために、相互情報量(MI)を利用した（付録\ref{appendix:Mutual_information}参照）、なぜならVAEが非線形関係を捉えるため従来の相関係数。図\ref{fig:MI_values}に示されるように、D$_1$は$M_{*}$と強い相関を示し(高いMI値)、次いでsSFR、そして金属量がそれにつづき高い相関を示してる。図\ref{fig:physical property in latent space}では、D$_1$に沿って低質量銀河から大質量銀河への連続的な変化があることがわかり、上記の結果と整合的である。
+
+D$_2$を連続的に変化すると、特に5000\AA 以下でスペクトルの強度が減少し、5000\AA 以上の連続体は変わらないことがわかる（図\ref{fig:spectra_change}のパネルB参照）。さらに、H$\alpha$や[N II]など、6000\AA 周辺の線の強度増加し、全体的に輝線が強くなっていることがわかる。図\ref{fig:MI_values}に示されているように、D$_2$はSFRと強い相関を示し、次いでBバンドの減光、Vバンドの減光がそれに続く。図\ref{fig:physical property in latent space}に示されるように、D$_1$に沿って低質量銀河から大質量銀河へと連続的な変化が見られ、SFRとの強い相関も示されている。
+
+D$_1$とD$_2$の合計総分散の約66\%を占めることを考慮すると、D$_1$とSFR間、およびD$_2$と$M_{*}$間の相互情報量（MI）が低いこと、またCVAEがSFRと$M_{*}$を条件データとして利用することでスペクトルの再構築の精度を向上させたことは、$M_{*}$とSFRが銀河スペクトルを記述する上で最も重要な2つのパラメータであることを明らかにしている。さらに、D$_3$とD$_4$を変更してもスペクトルに目立った変化が観察されないことは、銀河の本質的で重要な特性を捉える上でD$_1$とD$_2$の重要性をさらに支持するものである。この結論は、4変数のVAEだけでなく、様々なパラメータ設定を探索する中で一貫して発見された関係である。D$_1$と$M_{*}$、D$_2$とSFRの間のこのロバストな関係は、銀河スペクトルを特徴づける上でそれらの重要な役割を示唆している（付録 \ref{appendix:Mutual_information}参照）。また、\cite{cooray_characterizing_2023}らは11バンドの銀河データ\citep[][]{chilingarian_rcsedvalue-added_2017}に対して線形の次元削減手法であるSVD. 特異値分解 (\cite{eckart_approximation_1936})を用いて二つの基本的なパラメータを発見し、第一主成分は星質量、第二主成分は比星形成率、星形成率と相関があることを示し、それはこの結果と整合的である。
+
+D$_{3}$およびD$_{4}$は、[O II]、[O III]、[N II]、H$\alpha$、および$\mathrm{S\textsc{ii}}$などの輝線の強度に影響を与えるが、SEDの連続体は変化させない。したがって、D$_3$はイオン化ガスの性質や活動銀河核（AGN）の存在と密接に関連していると考えることができる。特に、D$_3$は[O III]輝線（約5007\AA）や古い恒星集団、あるいはAGNと密接に関連している。AGNを持つ銀河や、古い恒星集団による強いイオン化を示す銀河（例えばポストスターバースト銀河）は、[O III]輝線が強い傾向がある。これらの銀河はD4000値が高く、古い恒星の割合が大きいことを示している。D$_3$では、[O III]線の強度が変化する一方で、H$\alpha$線（約6563\AA）は一定で変化しない。しかし、D$_4$では、酸素系の輝線とH$\alpha$の強度と相関している。H$\alpha$は主に、現在の星形成活動に関連するイオン化された水素ガス（H II領域）によって生成され、現在の星形成活動が活発な銀河では、H$\alpha$輝線の強度と[O II]輝線の強度との間に正の相関がある。これは、H$\alpha$と[O II]の輝線がともに、若く大質量の恒星によるガスのイオン化から生じるためである。したがって、H$\alpha$の輝線が強い銀河は、[O II]の発光線も強く、現在の星形成活動が活発な傾向を示す。しかし、AGNや他のイオン化源の存在は、銀河における酸素系の線とH$\alpha$線との関係に大きな影響を与える可能性がある。したがって、D$_3$はAGNの強度に対応し、銀河における酸素系の線とH$\alpha$線の間には弱い相関があると結論づけることができる。
+
+% \subsection{潜在表現によるSEDと銀河の傾斜角の理解}
+% 図\ref{fig:physical property in latent space}からわかるようにVAEの潜在変数は銀河の形態の情報と相関を示す。また興味深いことに、D$_{3}$とD$_{4}$にはエッジオンの確率が連続的な変化を見せる。図\ref{fig:spectra_and_edgeon}はD$_1$とD$_2$を0に固定したまま、D$_{3}$とD$_{4}$を変化させた時の生成スペクトルである。これからわかるように、このH$\alpha$をなどの輝線の強度が減少しているこことがわかる。この変化ではD$_{3}$とD$_{4}$のみしか変化させていないので、輝線のみの変化だが、図\ref{fig:physical property in latent space}からわかるようにD$_{1}$とD$_{2}$もエッジオンの確率と相関を示す。図\ref{fig:spectra_and_edgeon_D1_D2}は同様にしてD$_1$とD$_2$をかえることで。5000\AA 以下での強度が減少していることがわかる。一般にエッジオンの銀河は横から観測するため、銀河からの放射が多くのダストを通過する。これにより、特に可視光線と紫外線の波長で吸収が顕著になる傾向がある。そのことから図\ref{fig:spectra_and_edgeon}と図\ref{fig:spectra_and_edgeon_D1_D2}でのH$\alpha$や5000\AA 以下での強度が減少した再構成SEDの結果はこれと整合的である。実際この潜在空間からある種のエッジオンとフェイスオンの効果を取り出すのはより高度なサンプリングを行い必要がある。銀河をエッジオンとフェイスオンとで観測することは不可能である。VAEの潜在空間はある種の実現可能なSEDの分布を表しており、生成モデルの潜在空間からサンプルを行い再構成することで、エッジオンとフェイスオンでいかに銀河のSEDが変化するかを考察することができる。
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.8\textwidth]{chapter5/fig/spectra_and_edgeon.pdf}
+%     \caption{
+%         再構成スペクトルとエッジオンの確率の分布。左の図はD$_{1}$とD$_{2}$を0に保ったままD$_{3}$およびD$_{4}$を同時に変化させた時の再構成スペクトルである。また右の図はD$_{3}$とD$_{4}$平面にエッジオンの確率の分布である。色はエッジオンの確率を表しており、各ビンでの中央値に対応している。青い点は右のスペクトルを生成する時にサンプルしたデータ点に対応する。エッジオンの確率は\cite{dominguez_sanchez_improving_2018}から導出された値を用いた。
+%     }
+%     \label{fig:spectra_and_edgeon}
+% \end{figure}
+
+% \begin{figure}[H]
+% \centering
+% \includegraphics[width=0.8\textwidth]{chapter5/fig/spectra_and_edgeon_D1_D2.pdf}
+% \caption{
+% 再構成スペクトルとエッジオンの確率の分布。左の図はD$_{3}$とD$_{4}$を0に保ったままD$_{1}$およびD$_{2}$を同時に変化させた時の再構成スペクトルである。また右の図はD$_{1}$とD$_{2}$平面にエッジオンの確率の分布である。色はエッジオンの確率を表しており、各ビンでの中央値に対応している。青い点は右のスペクトルを生成する時にサンプルしたデータ点に対応する。\cite{dominguez_sanchez_improving_2018}から導出された値を用いた。
+% }
+% \label{fig:spectra_and_edgeon_D1_D2}
+% \end{figure}
+\subsection{XAIを用いた潜在表現の解釈}
+上記のようにVAEの潜在空間は連続で正規分布に従っているため、サンプリングを行い生成スペクトルを見ることや、物理量との相関をとることである程度解釈をつけることができる。だが、D$_{3}$およびD$_{4}$のように、既存の物理量と相関を示さないようなものは、解釈が容易ではない。図\ref{fig:spectra_change}に示すように、[O II]、[O III]、[N II]、H$\alpha$との輝線との関連があることが予想されるが、これは他の潜在変数を固定した場合である。なので、他の潜在変数との関連でもこの結果は変化する可能性があり、その多くの可能性を探索するのは現実的でない。そこで本研究では、潜在変数を理解するために、XAI手法の一つである、SHAP値を使用した。SHAP値とは、各特徴（この場合、各波長におけるフラックの値）が潜在変数の予測にどの程度寄与するかを定量化し、その重要性を示すものである。特定の特徴に対する正のSHAP値は、この特徴の値が増加することで予測出力も増加することを意味する。一方、負のSHAP値は、この特徴の値の増加が予測出力を減少させることを示す。図\ref{fig:SHAP_value_for_one_fgalaxy}に示されるように、D$_{3}$のSHAP値は[O II]輝線でピークに達し、[O III]、H$\alpha$、[N II]では負の値を示す。一方、D$_{4}$のSHAP値は[O II]と[O III]の輝線の両方で高い値を示し、H$\alpha$と[N II]輝線では減少する。この傾向は他の銀河のSHAP値でも一貫して観察された。したがって、D$_{3}$は[O II]輝線の強度と[O III]、H$\alpha$、[N II]の強度の比率に対応していると推測できる。同様に、D$_{4}$はH$\alpha$と[N II]輝線の強度と[O III]および[O II]輝線の強度の比率を表しているみなすことができる。SHAP値の絶対値はこの比率のある種の重みに対応してると考えると、SHAP$_{n,i}$（n番目のD$_{n}$のi番目のSHAP値）を用いて潜在変数D$_{n}$を計算することができる。D$_{3 \text{SHAP}}$およびD$_{4 \text{SHAP}}$については、以下のように書くことができる。
+\begin{equation}
+    D_{n  \text{SHAP},i} \equiv \frac
+    { \sum_{\lambda : \text{SHAP}_{n,i}(\lambda) > 0} f_{\lambda} \cdot \text{SHAP}_{n,i}(\lambda) }
+    { \sum_{\lambda : \text{SHAP}_{n,i}(\lambda) < 0} f_{\lambda} \cdot \text{SHAP}_{n,i}(\lambda) } \\
+\end{equation}
+\begin{equation}\label{eq:D3_SHAP}
+    D_{3 \text{SHAP},i} \sim \frac { \text{SHAP}_{3,i}(\lambda_{[\text{O III}]}) \cdot f_{[\text{O III}]} }
+    { \text{SHAP}_{3,i}(\lambda_{[\text{O II}]}) \cdot f_{[\text{O II}]} + \text{SHAP}_{4,i}(\lambda_{[\text{N II}]}) \cdot f_{\text{N}_{\text{II}}} + \text{SHAP}_{4,i}(\lambda_{\text{H}_\alpha}) \cdot f_{\text{H}_\alpha} }
+\end{equation}
+\begin{equation}\label{eq:D4_SHAP}
+    D_{4 \text{SHAP},i} \sim \frac
+    { \text{SHAP}_{4,i}(\lambda_{[\text{O II}]}) \cdot f_{[\text{O II}]} + \text{SHAP}_{4,i}(\lambda_{[\text{O III}]}) \cdot f_{[\text{O III}]} }
+    { \text{SHAP}_{4,i}(\lambda_{\text{H}_\alpha}) \cdot f_{\text{H}_\alpha} + \text{SHAP}_{4,i}(\lambda_{[\text{N II}]}) \cdot f_{\text{N}_{\text{II}}} }
+\end{equation}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.4\textwidth]{chapter5/fig/Calulated_Ratio_D3_VAE4.pdf}
+    \includegraphics[width=0.4\textwidth]{chapter5/fig/Calulated_Ratio_D4_VAE4.pdf}
+    \caption{
+    D$_{3 \text{SHAP}}$とD$_{4 \text{SHAP}}$の潜在空間での分布。D$_{3 \text{SHAP}}$とD$_{4 \text{SHAP}}$はそれぞれ式\ref{eq:D3_SHAP}と式\ref{eq:D4_SHAP}でに基づいて計算された。
+    }
+    \label{fig:SHAPn}
+\end{figure}
+図\ref{fig:SHAPn}において、D$_{3 \text{SHAP}}$とD$_{3}$、D$_{4 \text{SHAP}}$とD$_{4}$の間には明確な相関関係が見られる。D$_{n \text{SHAP}}$の計算に際して、その輝線の比は重みは1500の銀河に基づいて計算されたものを使用した。SHAP値の計算コストがとても高く、すべての銀河に対してSHAP値を計算することは不可能であった。もしも、銀河それぞれについて、このSHAP値を計算することができたならば、D$_{3 \text{SHAP}}$とD$_{4 \text{SHAP}}$はより、D$_{3}と$D$_{4}$と連続的な変化を示すと予想される。さらに、図\ref{fig:physical property in latent space}は、D$_4$がExponential $\tau$（銀河内の星形成率が指数関数的に減少する時間スケールを特徴付けるパラメータ）と相関していることを示している。一方で、D$_3$は様々な物理的特性に対して低い相互情報量(MI)値を示すものの、スペクトラム再構築において重要な役割を果たしている。潜在表現と物理的値との間に直接的な物理的相関が観察されない場合でも、XAI手法の使用により、DNNの複雑な潜在空間を物理的な用語で解釈することが容易になる。SここHAP値の符号が常に「比率」を示すわけではないことを認識することが重要である。この結論は、図\ref{fig:spectra_change}における生成スペクトルと、図\ref{fig:SHAPn}における潜在空間内の分布との間に見られる相関関係から導いた。
+
+結論としては、銀河のSED（スペクトルエネルギー分布）の表現には、4つの潜在パラメータ（D$_1$からD$_4$まで）が必要であり、特に、D$_1$とD$_2$のパラメータは、進化段階や形態を含む銀河SEDの重要な特徴を捉えるため、重要であることを発見した。D$1$は恒星質量（$M{*}$）、比星形成率（sSFR）、および金属量と強く相関し、一方でD$_2$は星形成率（SFR）およびBバンドとVバンドの減光と強く相関している。この結論は、銀河SEDを記述する上での恒星質量と星形成率の重要性を強く表している。残りの2つのパラメータであるD$_3$とD$_4$は、連続体を保ちつつ特定の輝線の強度に影響を与えるため、電離ガスの特性やAGNの存在に関連している。特に、D$_3$はAGNの強度に対応し、[O II]輝線の強度に対する[O III]、H$\alpha$と[N II]の輝線の強さの比を表している。一方、D$_4$はH$\alpha$と[N II]輝線の強度に対する[O III]および[O II]輝線の比率を表している。
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{chapter5/fig/mutual_information.pdf}
+\caption{
+潜在変数と物量量との相関関係。この4つの棒グラフは、物理量と潜在変数（D$_{1}$からD$_{4}$）との間の相互情報量を示している。各グラフは異なる物量量に対応しており、$M_{*}$、星形成率（SFR）、比星形成率（sSFR）、金属量, がExponential $\tau$、速度分散、Bバンドでの減光、Vバンドでの減光の順に左上から右下の順で図示している。y軸は相互情報量を表し、x軸は4つの潜在変数に対応している。
+}
+\label{fig:MI_values}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\textwidth]{chapter5/fig/Spectra change VAE4 1to4.pdf}
+    \caption{
+        VAEよって生成されたSEDの図。この図は、他の潜在変数を0に保ったまま、一つの潜在変数を変化させるだけで生成される銀河画像がどのように変わるかを図示している。。4つのパネル（AからD）はそれぞれ異なるパラメータ（D$_{1}$からD$_{4}$）の潜在変数に対応している。各パネルのスペクトルの色は変更されているパラメータの値に対応している。
+    }   
+    \label{fig:spectra_change}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{chapter5/fig/SHAP_value_for_one_galaxy.pdf}
+\caption{
+銀河（PLATE:273 MJD:51957 FIBER:136）における波長の関数としてのSHAP値。各図における高いSHAP値は、それらの関連波長が潜在変数の予測に与える影響の強さを示している。x軸は波長に対応しており、y軸はSHAP値を表している。y軸の値は、エンコーダ $g_{\phi}$ 内の潜在変数の予測に対して各波長が持つ影響の大きさを反映している。
+}
+\label{fig:SHAP_value_for_one_fgalaxy}
+\end{figure}
+\clearpage
+
+
+
+
+
+
+
+
+

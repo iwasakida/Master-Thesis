@@ -1,0 +1,26 @@
+\clearpage
+\subsection{SEDの潜在学習}\label{chap4:SED_feature}
+図\ref{fig:physical property in latent space}はVAEの潜在空間（潜在変数の詳細な定義については\ref{chap5:sec:Q1}を参照）に星質量、星形成率（SFR）、比星形成率（sSFR）及び金属量の分布を示したものである。これらの物理量は\cite{salim_galex-sdss-wise_2016}によって導出されたものである。図\ref{fig:physical property in latent space}からみて明らかなようにVAEの潜在空間は銀河の重要な物理量と強い相関を示している。図から明らかなように、D$_{1}$は星質量と金属量に対して連続的な変化を示し、星形成率と比星形成率ははD$_{2}$方向に沿って変化していることがわかる。\ref{fig:Mophplogy in latent space}は\cite{dominguez_sanchez_improving_2018}から導出された銀河の形態学的特性を潜在空間での分布の図である。早期型銀河はTType>0 に相当し、渦巻き銀河(SaからSm)はTType<0、T-type=0はS0銀河に相当する。潜在空間が銀河の星質量と相関があることからTTypeが連続的な変化を示す。それだけでな興味深いことに、この潜在空間はエッジオンや葉巻銀河などとも強い相関がある。このようにVAEの潜在空間は銀河のSEDを再構築するだけでなく、銀河の物理量と形態という情報を提供するとても情報量のある潜在表現であることがわかる。
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\textwidth]{chapter4/fig/feature_extraction_VAE_1_2.pdf}
+    \caption{
+    星質量($M_{*}$)、星形成率（SFR）、比星形成率（sSFR）、および金属量の潜在空間における分布。左から右にかけての図は、潜在空間における$M_{*}$、SFR、sSFR、およびMetallicityの分布を示している。各ピクセルの色は各ビン内で計算された物理量の中央値を示している。これらの物理量は\cite{salim_galex-sdss-wise_2016}によって導出されたものである。
+    }
+    \label{fig:physical property in latent space}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=\textwidth]{chapter4/fig/feature_extraction_mo_VAE_1_2.pdf}
+    \caption{
+    形態学的特性の潜在空間におけるの分布。左上から右下へ図は、潜在空間内での、及び円盤を持つ確率、エッジオンの確率、棒を持つ確率、\cite{nair_catalog_2010}を元に計算された棒を持つ確率、バルジを持つ確率、葉巻銀河 (Cigar Galaxy)である確率、TType、S0である確率分布を示している。それぞれの値についての中央値は、各ビン内で計算した。これらの形態学的特性は\cite{dominguez_sanchez_improving_2018}から導出された値を用いた。
+    }
+    \label{fig:Mophplogy in latent space}
+\end{figure}
+図\ref{fig:AE_feature}はAEから抽出した潜在変数上に物理量の分布を示したものである。AEのarchitectureはVAEと同様のものを用いたが、潜在空間はVAEのものと大きく異なる。AEの空間は連続性を持たず、-400から400までの範囲を持っており、VAEの潜在空間と比べて、銀河の物理量と綺麗な相関を示さない。このとこから、カルバック・ライブラー情報量による制約とVAEのデータ分布の確率モデリングがいかに、有益な潜在表現に貢献してるかがわかる。
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{chapter4/fig/AE.png}
+    \caption{星質量、星形成率（SFR）、比星形成率（sSFR）、および金属量のAEの潜在空間における分布。左から右にかけての図は、潜在空間における$M_{*}$、SFR、sSFR、およびMetallicityの分布を示している。各ピクセルの色は各ビン内で計算された物理量の中央値を示している。これらの物理量は\cite{salim_galex-sdss-wise_2016}によって導出されたものである。}
+    \label{fig:AE_feature}
+\end{figure}
